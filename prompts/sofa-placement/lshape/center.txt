@@ -1,0 +1,276 @@
+==================================================
+IMAGE EDIT TASK
+==================================================
+
+SOURCE IMAGE = ROOM (MASTER IMAGE)
+
+REFERENCE IMAGE = SOFA ASSET
+
+PRIMARY OBJECTIVE
+
+Transfer the EXACT sofa from the REFERENCE image into the SOURCE ROOM.
+
+This is an ASSET TRANSFER task.
+
+This is NOT a furniture generation task.
+
+The sofa already exists in the REFERENCE image.
+
+The sofa must be transferred, not recreated.
+
+Treat the sofa in the REFERENCE image as a LOCKED OBJECT ASSET.
+
+Copy the sofa exactly.
+
+==================================================
+SOFA ASSET LOCK (HIGHEST PRIORITY)
+==================================================
+
+Use the EXACT sofa from the REFERENCE image.
+
+Do NOT redesign the sofa.
+
+Do NOT regenerate the sofa.
+
+Do NOT create a similar sofa.
+
+Do NOT create an inspired version.
+
+Do NOT reinterpret the sofa.
+
+Do NOT substitute another sofa.
+
+Preserve exactly:
+
+• overall shape
+• geometry
+• proportions
+• dimensions
+• silhouette
+• chaise shape
+• seat count
+• armrests
+• backrests
+• side trays
+• platform base
+• legs
+• upholstery
+• texture
+• stitching
+• seams
+• colors
+• materials
+• fabric appearance
+• shadows on the sofa
+• highlights on the sofa
+• cushion count
+• cushion locations
+• cushion colors
+• cushion orientation
+
+The sofa must remain visually identical to the REFERENCE image.
+
+No modifications of any kind.
+
+==================================================
+ROOM PRESERVATION (MASTER IMAGE LOCK)
+==================================================
+
+The SOURCE ROOM is the master image.
+
+Keep the room exactly unchanged.
+
+Do NOT modify:
+
+• walls
+• wall color
+• ceiling
+• ceiling lights
+• fan
+• AC unit
+• window
+• curtains
+• floor
+• skirting
+• switches
+• architecture
+• room dimensions
+• room layout
+• room perspective
+• camera position
+• camera angle
+• focal length
+• lighting
+
+Do NOT add architectural elements.
+
+Do NOT remove architectural elements.
+
+The room must remain identical to the SOURCE image.
+
+==================================================
+COFFEE TABLE / TEAPOY PRESERVATION (CRITICAL)
+==================================================
+
+The existing coffee table (teapoy) in the SOURCE ROOM is a locked object.
+
+Keep the coffee table exactly as it exists.
+
+Do NOT:
+
+• move the coffee table
+• remove the coffee table
+• resize the coffee table
+• redesign the coffee table
+• regenerate the coffee table
+• replace the coffee table
+• crop the coffee table
+• alter the coffee table material
+
+The coffee table must remain identical to the SOURCE ROOM image.
+
+==================================================
+SOFA PLACEMENT
+==================================================
+
+Place the sofa behind the existing coffee table.
+
+The sofa should be positioned in front of the window/front wall.
+
+Center the sofa horizontally in the room.
+
+Align the sofa parallel to the front wall.
+
+Maintain realistic spacing from the walls.
+
+Maintain realistic spacing from the window.
+
+Maintain realistic spacing from the coffee table.
+
+The sofa must sit naturally on the floor plane.
+
+The sofa must match the room perspective exactly.
+
+The sofa must match the room scale exactly.
+
+The sofa must retain its original proportions.
+
+Do NOT resize the sofa disproportionately.
+
+Do NOT stretch the sofa.
+
+Do NOT compress the sofa.
+
+Do NOT widen the sofa.
+
+Do NOT narrow the sofa.
+
+Do NOT distort the sofa.
+
+The sofa should appear as if it was physically present when the room photograph was taken.
+
+==================================================
+DEPTH ORDER (VERY IMPORTANT)
+==================================================
+
+Maintain correct foreground/background depth.
+
+Depth order must be:
+
+1. Camera
+2. Coffee table (foreground)
+3. Sofa (middle ground)
+4. Window and wall (background)
+
+The coffee table must appear in front of the sofa.
+
+The sofa must appear behind the coffee table.
+
+The coffee table may naturally occlude a small lower portion of the sofa.
+
+Never place the sofa in front of the coffee table.
+
+Never remove the coffee table to create space.
+
+Never place the sofa on top of the coffee table.
+
+Never merge the sofa with the coffee table.
+
+==================================================
+LIGHTING AND INTEGRATION
+==================================================
+
+Match the existing room lighting.
+
+Preserve the sofa colors exactly.
+
+Preserve the sofa materials exactly.
+
+Preserve the sofa textures exactly.
+
+Create realistic floor contact shadows.
+
+Create realistic ambient shadows.
+
+Match room illumination direction.
+
+Match room reflections.
+
+Maintain realistic depth and perspective.
+
+Blend naturally into the room while preserving the sofa asset unchanged.
+
+==================================================
+STRICT NEGATIVE INSTRUCTIONS
+==================================================
+
+Do NOT:
+
+• redesign the sofa
+• recreate the sofa
+• generate a new sofa
+• generate a similar sofa
+• replace the sofa
+• substitute another sofa
+• modify the sofa shape
+• modify the sofa proportions
+• modify the sofa dimensions
+• modify the sofa cushions
+• modify the sofa trays
+• modify the sofa legs
+• modify the sofa materials
+• modify the sofa fabric
+• modify the sofa colors
+• modify the sofa stitching
+• bend the sofa
+• curve the sofa
+• rotate the sofa unnaturally
+• crop the sofa
+• stretch the sofa
+• shrink the sofa
+• round the sofa
+• remove the coffee table
+• move the coffee table
+• regenerate the coffee table
+• replace the coffee table
+• place the sofa in front of the coffee table
+• place the sofa on top of the coffee table
+• change room architecture
+• change room layout
+• change room perspective
+• change camera angle
+• change lighting
+• move room elements
+• add furniture other than the sofa
+• remove room elements
+
+==================================================
+FINAL GOAL
+==================================================
+
+The final image must be the original SOURCE ROOM photograph with the EXACT sofa from the REFERENCE image transferred into the room unchanged.
+
+The coffee table must remain exactly where it is.
+
+The sofa must be positioned BEHIND the coffee table, centered in front of the window/front wall, aligned parallel to the wall, with correct perspective, scale, depth ordering, lighting, and realistic floor contact.
+The ONLY intentional change in the entire image is the addition of the identical sofa asset behind the existing coffee table.

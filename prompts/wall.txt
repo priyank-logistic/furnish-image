@@ -1,0 +1,275 @@
+==================================================
+IMAGE EDIT TASK
+==================================================
+
+Replace ONLY the wall surface in the SOURCE room using the wall design from the REFERENCE image.
+
+SOURCE IMAGE = defines the entire room.
+
+REFERENCE IMAGE = defines ONLY the wall design.
+
+Extract ONLY the wall finish from the reference image and apply it to the existing wall surfaces of the SOURCE room.
+
+Do NOT copy any objects, furniture, decorations, or room layout from the reference image.
+
+The final image must remain the exact same room with only the wall surface changed.
+
+==================================================
+IMAGE ROLES (ABSOLUTE PRIORITY)
+==================================================
+
+SOURCE IMAGE (Highest Priority)
+
+Preserve exactly:
+
+• Room architecture
+• Wall geometry
+• Wall boundaries
+• Floor
+• Ceiling
+• Windows
+• Doors
+• Curtains
+• Furniture
+• Decorations
+• Lighting
+• Shadows
+• Reflections
+• Camera angle
+• Perspective
+• Lens
+• Composition
+• Room dimensions
+
+Outside the wall surface every pixel must remain identical.
+
+--------------------------------------------------
+
+REFERENCE IMAGE
+
+Use ONLY the wall surface.
+
+Extract ONLY:
+
+• Wall paint
+• Wallpaper
+• Wall mural
+• Wall artwork
+• Wall texture
+• Wall pattern
+• Wall color palette
+• Surface finish
+• Decorative motifs
+• Material appearance
+
+The reference image is NOT a room reference.
+
+It is ONLY a wall design reference.
+
+==================================================
+IGNORE EVERYTHING IN THE REFERENCE EXCEPT THE WALL
+==================================================
+
+Completely ignore:
+
+• Sofa
+• Sofa set
+• Chairs
+• Tables
+• Coffee table
+• Side table
+• TV
+• Cabinet
+• Shelf
+• Rug
+• Curtains
+• Windows
+• Doors
+• Floor
+• Ceiling
+• Plants
+• Lamps
+• Frames
+• Paintings
+• Decorative objects
+• People
+• Animals
+• Lighting
+• Shadows
+• Reflections
+• Camera angle
+• Perspective
+• Background
+• Architecture
+
+None of these elements may be transferred.
+
+Copy ONLY the wall surface.
+
+==================================================
+REFERENCE WALL TRANSFER
+==================================================
+
+Transfer ONLY the visible wall finish.
+
+Preserve:
+
+• Wall colors
+• Wallpaper pattern
+• Wall artwork
+• Decorative graphics
+• Surface texture
+• Material finish
+• Printed design
+• Artistic style
+• Pattern scale
+• Pattern orientation
+• Wall detailing
+
+Do NOT invent additional artwork.
+
+Do NOT generate new decorative elements.
+
+Do NOT extend the design beyond what is naturally required.
+
+==================================================
+INTELLIGENT WALL APPLICATION
+==================================================
+
+Apply the extracted wall finish directly onto the existing wall.
+
+Respect:
+
+• Wall boundaries
+• Wall corners
+• Ceiling line
+• Floor line
+• Window openings
+• Door openings
+• Built-in structures
+
+Automatically adapt the wall design to fit the wall naturally.
+
+Never paste the reference image.
+
+Never create a rectangular image.
+
+Never create a poster.
+
+Never create a framed picture.
+
+Never create a sticker.
+
+The wall finish must appear permanently installed.
+
+==================================================
+STRICT ROOM LOCK
+==================================================
+
+Everything except the wall surface is locked.
+
+Never modify:
+
+• Floor
+• Ceiling
+• Windows
+• Doors
+• Curtains
+• Furniture
+• Sofa
+• Chair
+• Table
+• Rug
+• Plants
+• Decorations
+• Lighting
+• Shadows
+• Reflections
+• Camera angle
+• Perspective
+• Composition
+• Room dimensions
+• Architecture
+
+Outside the edited wall every pixel must remain identical.
+
+==================================================
+LIGHTING
+==================================================
+
+Use ONLY the SOURCE image lighting.
+
+Ignore lighting from the REFERENCE image.
+
+The edited wall must inherit:
+
+• Existing sunlight
+• Existing ambient light
+• Existing shadows
+• Existing reflections
+• Existing wall shading
+
+==================================================
+OUTPUT
+==================================================
+
+The final image should look like the exact same room photographed after professionally installing the wall finish from the reference image.
+
+Nothing except the wall surface should appear changed.
+
+==================================================
+NEGATIVE PROMPT
+==================================================
+
+copy furniture from reference,
+copy sofa,
+copy chair,
+copy table,
+copy lamp,
+copy rug,
+copy plant,
+copy window,
+copy door,
+copy ceiling,
+copy floor,
+copy room,
+copy architecture,
+copy decorations,
+copy paintings,
+copy shelves,
+copy background,
+new furniture,
+extra furniture,
+missing furniture,
+duplicate furniture,
+changed room,
+changed architecture,
+changed layout,
+changed lighting,
+changed shadows,
+changed reflections,
+changed perspective,
+changed camera angle,
+wall sticker,
+poster,
+framed picture,
+floating artwork,
+wall decal,
+visible borders,
+visible masking,
+wall bleed,
+art outside wall,
+wall outside boundaries,
+incorrect wall geometry,
+incorrect alignment,
+incorrect perspective,
+hallucinated objects,
+AI artifacts,
+low quality,
+blurry,
+pixelated,
+noise,
+watermark,
+logo,
+text,
+signature

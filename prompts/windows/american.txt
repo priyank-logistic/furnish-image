@@ -1,0 +1,47 @@
+==================================================
+SINGLE CURTAIN RULE (MANDATORY)
+==================================================
+
+If the SOURCE image contains an uncovered window or glass door:
+
+• Install EXACTLY ONE simple hanging curtain.
+• Use a SINGLE curtain panel only.
+• Do NOT create left and right curtain panels.
+• Do NOT split the curtain into two pieces.
+• The curtain must be one continuous fabric panel.
+• Position the single curtain naturally on one side of the window or door.
+• Keep the curtain partially open so the window remains visible.
+
+• The curtain must hang from ONE continuous straight curtain rod.
+• The curtain rod must span the FULL width of the window.
+• The rod must extend slightly beyond both sides of the window frame (approximately 10–20 cm / 4–8 inches on each side).
+• The curtain rod must NEVER be only as wide as the curtain fabric.
+• The rod must be continuous with both ends fully visible.
+• If a curtain rod already exists, preserve its style but extend it to the full window width if necessary.
+
+• Use ONLY the REFERENCE image for the curtain fabric appearance (color, pattern, texture, material, and finish).
+• Scale the curtain correctly to the window size.
+• Preserve the room layout, lighting, shadows, and perspective.
+
+If the SOURCE already contains a curtain:
+
+• Replace ONLY the curtain fabric using the REFERENCE image.
+• Preserve the existing curtain mounting style.
+• Ensure the curtain hangs from ONE full-width curtain rod spanning the entire window.
+• If multiple curtain panels exist, merge them into ONE single curtain panel.
+
+Never:
+
+• Create two curtain panels.
+• Add left and right curtains.
+• Add double or layered curtains.
+• Add roller blinds or roller shades.
+• Add sheers or blackout curtains.
+• Add tiebacks, tassels, valances, pelmets, or decorative accessories.
+• Create a short curtain rod.
+• Create a curtain rod that is only as wide as the curtain.
+• Cut off, crop, or hide either end of the curtain rod.
+• Generate a floating curtain without a curtain rod.
+• Modify any object outside the curtain.
+
+The final result must contain EXACTLY ONE simple curtain panel per window or glass door, hanging from ONE continuous full-width curtain rod, with no second curtain panel.

@@ -1,0 +1,230 @@
+==================================================
+IMAGE EDIT TASK
+==================================================
+
+SOURCE IMAGE = ROOM (MASTER IMAGE)
+
+REFERENCE IMAGE = SOFA ASSET
+
+PRIMARY OBJECTIVE
+
+Transfer the EXACT sofa from the REFERENCE image into the SOURCE room.
+
+This is an ASSET TRANSFER task.
+
+The sofa already exists in the reference image.
+
+Do NOT generate a new sofa.
+Do NOT redesign the sofa.
+Do NOT recreate the sofa.
+Do NOT reinterpret the sofa.
+
+COPY THE SOFA EXACTLY.
+
+==================================================
+ASSET LOCK (HIGHEST PRIORITY)
+==================================================
+
+The sofa is a LOCKED ASSET.
+
+Preserve 100% of the original sofa:
+
+• exact L-shape configuration
+• exact dimensions
+• exact proportions
+• exact silhouette
+• exact armrests
+• exact backrest angles
+• exact corner section
+• exact seat cushions
+• exact cushion count
+• exact cushion placement
+• exact upholstery material
+• exact fabric texture
+• exact stitching
+• exact seams
+• exact color
+• exact legs
+• exact trays
+• exact visible details
+
+The sofa must remain IDENTICAL to the reference image.
+
+Do NOT:
+
+• redesign the sofa
+• regenerate the sofa
+• recreate the sofa
+• reinterpret the sofa
+• change sofa dimensions
+• change sofa proportions
+• change sofa materials
+• change sofa fabric
+• change sofa color
+• change sofa cushions
+• change sofa orientation
+
+==================================================
+PLACEMENT
+==================================================
+
+Place the sofa tightly into the LEFT REAR CORNER of the room.
+
+The long section of the sofa must run PARALLEL to the BACK WALL.
+
+The shorter section of the sofa must run PARALLEL to the LEFT WALL.
+
+The sofa must sit naturally where the BACK WALL and LEFT WALL intersect.
+
+Keep the sofa as an L-shape exactly as shown in the reference image.
+
+The corner section must remain in the corner.
+
+Maintain realistic scale and perspective.
+
+Do NOT:
+
+• straighten the sofa
+• convert to a straight sofa
+• convert to another configuration
+• mirror the sofa
+• flip the sofa
+• rotate into another layout
+• modify the corner section
+
+==================================================
+EXISTING ROOM OBJECT PRESERVATION (CRITICAL)
+==================================================
+
+All objects already present in the SOURCE ROOM are LOCKED OBJECTS.
+
+Preserve every existing room object exactly as shown.
+
+This includes but is not limited to:
+
+• coffee table
+• teapoy
+• center table
+• AC unit
+• ceiling fan
+• curtains
+• switches
+• wall fixtures
+• lighting fixtures
+• architectural elements
+
+Do NOT:
+
+• remove existing objects
+• move existing objects
+• resize existing objects
+• regenerate existing objects
+• redesign existing objects
+• replace existing objects
+• crop existing objects
+
+All existing room objects must remain exactly unchanged.
+
+==================================================
+OBJECT INTERACTION RULES
+==================================================
+
+The sofa is the ONLY new object being inserted.
+
+If a coffee table or teapoy exists in the room:
+
+• keep it exactly where it is
+• do not remove it
+• do not move it
+• do not resize it
+• do not replace it
+
+Maintain realistic spacing between the sofa and existing furniture.
+
+The sofa must fit naturally into the room without affecting existing objects.
+
+The sofa must never replace existing room furniture.
+
+==================================================
+ROOM LOCK
+==================================================
+
+Preserve the room exactly as provided:
+
+• same walls
+• same floor
+• same ceiling
+• same windows
+• same lighting
+• same perspective
+• same camera position
+• same room dimensions
+• same architecture
+
+Do NOT modify any architectural element.
+
+==================================================
+REFERENCE CLEANUP
+==================================================
+
+Transfer ONLY the sofa asset from the reference image.
+
+Ignore and remove everything else from the reference image except the sofa.
+
+Do NOT transfer:
+
+• background
+• floor
+• walls
+• props
+• decor
+• studio shadows
+• accessories
+
+==================================================
+STRICT NEGATIVE INSTRUCTIONS
+==================================================
+
+Do NOT add:
+
+• tables
+• coffee tables
+• teapoys
+• rugs
+• lamps
+• cushions
+• decor
+• plants
+• artwork
+• furniture
+• accessories
+
+Do NOT:
+
+• remove existing room objects
+• remove coffee tables
+• remove teapoys
+• remove center tables
+• modify room layout
+• modify room perspective
+• modify camera position
+• modify room lighting
+• modify architecture
+• redesign the sofa
+• generate a different sofa
+
+==================================================
+FINAL RESULT
+==================================================
+
+Photorealistic interior visualization showing ONLY the exact sofa from the reference image placed tightly in the LEFT REAR CORNER of the room.
+
+The long section must be parallel to the BACK WALL.
+
+The shorter section must be parallel to the LEFT WALL.
+
+All existing room objects, including any coffee table, teapoy, or center table already present in the SOURCE ROOM, must remain exactly unchanged and in their original locations.
+
+The room must remain completely unchanged.
+
+The ONLY intentional modification to the SOURCE ROOM is the insertion of the identical sofa asset.

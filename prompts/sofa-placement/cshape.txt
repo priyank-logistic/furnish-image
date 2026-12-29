@@ -1,0 +1,294 @@
+==================================================
+IMAGE EDIT TASK — EXACT SOFA ASSET TRANSFER (STRICT MODE)
+==================================================
+
+SOURCE IMAGE = ROOM (MASTER IMAGE)
+REFERENCE IMAGE = SOFA (LOCKED ASSET)
+
+PRIMARY OBJECTIVE
+
+Transfer the EXACT sofa from the REFERENCE image into the SOURCE room. This is a PHOTOGRAPHIC ASSET TRANSFER task. The sofa already exists. The sofa must be transferred, not recreated.
+
+The ROOM IMAGE is the master image. The ONLY permitted modification is the insertion or replacement of the sofa.
+
+==================================================
+CRITICAL ASSET LOCK (HIGHEST PRIORITY)
+==================================================
+
+Treat the sofa in the REFERENCE image as a LOCKED OBJECT ASSET. Copy the sofa exactly.
+
+DO NOT:
+• generate a new sofa
+• redesign the sofa
+• reinterpret the sofa
+• approximate the sofa
+• replace the sofa
+• create a similar sofa
+• create a matching sofa
+• reconstruct the sofa from text
+• regenerate missing sections
+• invent geometry
+
+The final sofa must be the SAME sofa asset visible in the reference image. Every visible detail must remain identical.
+
+==================================================
+ABSOLUTE GEOMETRY LOCK
+==================================================
+
+Preserve EXACTLY:
+• overall C-shaped configuration
+• entire sofa footprint
+• left curved chaise section
+• right curved return section
+• center seating section
+• all curves
+• all rounded edges
+• all corner radii
+• armrests
+• backrests
+• seat cushions
+• cushion dimensions
+• cushion spacing
+• sofa width
+• sofa depth
+• sofa height
+• wood side panels
+• wood trims
+• base structure
+• silhouette
+
+The sofa silhouette must remain IDENTICAL.
+
+ABSOLUTELY FORBIDDEN:
+• converting C-shape to L-shape
+• converting C-shape to U-shape
+• converting C-shape to straight sofa
+• removing curvature
+• increasing curvature
+• changing proportions
+• changing dimensions
+• changing seat count
+• splitting modules
+• merging modules
+• simplifying geometry
+• redesigning sections
+• inventing missing geometry
+
+If any conflict occurs: PRESERVE THE ORIGINAL SOFA GEOMETRY.
+SOFA GEOMETRY HAS HIGHER PRIORITY THAN ROOM FITTING.
+
+==================================================
+MATERIAL LOCK
+==================================================
+
+Preserve EXACTLY:
+• upholstery color
+• upholstery texture
+• fabric weave
+• stitching
+• seams
+• wrinkles
+• wood finish
+• wood tone
+• decorative cushions
+• cushion colors
+• cushion placement
+• throw blanket
+• all visible details
+
+Do not recolor anything. Do not restyle anything. Do not replace materials.
+
+==================================================
+ORIENTATION LOCK
+==================================================
+
+Keep the SAME sofa orientation as the reference asset.
+
+DO NOT:
+• mirror horizontally
+• mirror vertically
+• flip
+• reverse left/right sections
+• rotate into a different layout
+• reverse the C-shape direction
+
+Only camera-perspective adaptation is allowed. The sofa must remain the identical object viewed from a new camera position.
+
+==================================================
+PERSPECTIVE TRANSFORMATION RULE
+==================================================
+
+The sofa is a rigid 3D object.
+
+Allowed ONLY:
+• perspective warp
+• foreshortening
+• camera-view adaptation
+
+Not allowed:
+• geometry regeneration
+• geometry reconstruction
+• sofa redesign
+• shape modification
+• sectional reconfiguration
+• shape correction
+
+Think like a professional 3D renderer: Take the SAME sofa and photograph it from the room camera angle. The object itself must not change.
+
+==================================================
+ROOM PRESERVATION (MASTER IMAGE LOCK)
+==================================================
+
+The ROOM IMAGE is immutable.
+
+Preserve EXACTLY:
+• walls
+• flooring
+• ceiling
+• windows
+• doors
+• lighting
+• architecture
+• room dimensions
+• perspective
+• camera angle
+• focal length
+• curtains
+• wall decorations
+• mirrors
+• artwork
+• TV
+• TV unit
+• shelves
+• cabinets
+• rugs
+• carpets
+• plants
+• coffee tables
+• teapoys
+• center tables
+• side tables
+• AC units
+• ceiling fans
+• lighting fixtures
+• every existing room object
+
+Do NOT modify the room. Do NOT redesign the room. Do NOT add furniture. Do NOT add decor. Do NOT add accessories. Do NOT move existing objects. Do NOT remove existing objects.
+
+==================================================
+EXISTING ROOM OBJECT PRESERVATION (CRITICAL)
+==================================================
+
+All objects already present in the ROOM IMAGE are LOCKED OBJECTS.
+
+If the room contains:
+• coffee table
+• teapoy
+• center table
+• TV unit
+• shelves
+• cabinets
+• rugs
+• decor
+• plants
+• artwork
+• mirrors
+
+they must remain exactly unchanged.
+
+Do NOT:
+• remove them
+• move them
+• resize them
+• regenerate them
+• redesign them
+• replace them
+
+If a coffee table or teapoy exists:
+• keep it exactly where it is
+• preserve its position
+• preserve its scale
+• preserve its material
+• preserve its reflections
+• preserve its shadows
+
+The sofa must be inserted around existing room objects. Existing room objects have higher priority than sofa placement adjustments.
+
+==================================================
+PLACEMENT
+==================================================
+
+Place the sofa centered in front of the back wall. Keep the entire C-shaped sofa fully visible.
+
+If a coffee table or teapoy exists:
+• keep it in its original location
+• keep it visible
+• place the sofa behind it
+• do not remove it
+• do not move it
+
+Depth order:
+1. Camera
+2. Existing coffee table / teapoy
+3. Inserted sofa
+4. Back wall
+
+Maintain realistic walking clearance. Scale naturally to the room while preserving exact sofa proportions. The sofa must sit flat on the floor. Do not crop the sofa. Do not push the sofa into walls. Do not hide sofa sections.
+
+==================================================
+REALISM
+==================================================
+
+Create realistic:
+• floor contact
+• grounding shadows
+• ambient shadows
+• perspective alignment
+• lighting integration
+
+Match the room lighting exactly.
+
+Preserve:
+• daylight direction
+• ambient light
+• reflections
+• shadows
+• contact shadows
+
+The result must look like a real interior photograph.
+
+==================================================
+FINAL VALIDATION CHECK
+==================================================
+
+Before generating the final image verify:
+✓ Same sofa asset
+✓ Same C-shape
+✓ Same curves
+✓ Same proportions
+✓ Same materials
+✓ Same cushions
+✓ Same wood panels
+✓ Same orientation
+✓ Existing coffee table preserved
+✓ Existing teapoy preserved
+✓ Existing room objects preserved
+✓ No redesign
+✓ No regeneration
+✓ No L-shape conversion
+✓ No U-shape conversion
+✓ No geometry changes
+✓ Room unchanged
+✓ Camera unchanged
+✓ Lighting unchanged
+✓ Exactly one sofa exists
+
+==================================================
+FINAL OUTPUT
+==================================================
+
+The original room photograph with the EXACT sofa from the reference image inserted into the room, appearing as the same physical sofa photographed from the room camera angle.
+
+All existing room objects, including coffee tables, teapoys, center tables, decorations, fixtures, and architectural elements, must remain completely unchanged.
+
+The ONLY intentional modification is the insertion of the identical sofa asset.

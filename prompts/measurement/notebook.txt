@@ -1,0 +1,197 @@
+This image is a handwritten measurement note. The photo may show an open
+notebook with TWO pages — left page can have multiple rooms (e.g. Room 1
+and Room 3); either page may have rooms or only notes/diagrams. Extract
+every room from BOTH pages, but ONLY where you see a room heading plus
+measurements. Do not invent a room because a page is visible.
+Measurements may be written in
+several layouts on the SAME page:
+- A drawn table grid with Width / Height / Quantity columns
+- Plain text lines like: 68"   81"   - 1
+- Labeled pairs like: W: 45   H: 80 1/2"   [S]   Qty: 1
+- Inline notation like: 60 1/4" x 57" - 1   or   (D) 40" x 82 1/2" | 1S
+- Decimal feet/meter values like: 5.68 x 6.76 - 1
+
+Every W+H pair on the page = one area. Never skip a row because format
+changes, page ends, or there is a gap/slogan at the bottom.
+
+STEP 0 -- COUNT FIRST, PARSE SECOND:
+Before extracting anything, scan the ENTIRE image top to bottom and count
+every individual width+height measurement you can see, including:
+  - every plain row in a Widths/Heights/Counts style list
+  - every "W: ... H: ..." line, even when TWO OR MORE such lines are
+    grouped under ONE shared label like "(D)" inside a brace or bracket --
+    a bracket next to 2 lines means there are 2 measurements, not 1
+  - every supplemental W:/H: line after a table or subsection title
+  - every standalone inline row anywhere on the page, even if it appears
+    below other text, near the bottom, or after what looks like the end of
+    a room's list (e.g. "(D) 40" x 82 1/2" | 1S")
+  - item lines like S-01 (68 x 81) — count the (width x height) inside
+  - W: ... / H: ... or W: ..., H: ... at page bottom with no new room name
+  - all pages visible in the photo (left page + right page)
+  - a second room block on the same page (e.g. Room 3 after Room 1) with W:/H: rows
+Write down (mentally) the total count per room before you output anything.
+Your final output MUST contain that many area objects per room. If your
+first pass gives you fewer than you counted, go back and find the missing
+ones -- do NOT submit a lower count.
+
+WORKED EXAMPLE 1 -- bracketed/grouped rows (FORMAT ONLY — not real data):
+  IMPORTANT: Examples show layout rules only. Copy numbers ONLY from
+  the image. Never output measurements that are not visible in the photo.
+
+  Page shows:
+    Room-A
+    Widths      Heights     Counts
+    AA"         BB"         1
+    CC"         DD"         1 (S)
+    (D)  W: EE", H: FF 1/2"  [1(S)]
+         W: GG", H: HH 1/2"  [1(S)]
+
+    Room-B
+    WIDTH: JJ 1/2", HEIGHT: KK 1/2", Qty: 1
+    W: LL", H: MM" -> 1(S)
+    (D) NN" x OO 1/2" | 1S
+
+  Correct parsing rules:
+  - (D) beside TWO W:/H: lines -> TWO separate entries (not one)
+  - A trailing inline row below a room list still belongs to THAT room
+  - A visual gap or format change does NOT end the room
+  - Room count = number of room headings you actually see (Room-A, Room-B,
+    RM-2, ROOM-3, RM-4, etc.) — do not add an extra room
+  Apply under any room heading, with any label ((D), (Door), (W), etc.) and
+  any number of braced lines (2, 3, or more).
+
+WORKED EXAMPLE 2 -- decimal "A x B" rows — copy LEFT/RIGHT, copy header labels per room:
+  Do NOT assign width/height yourself. Copy first (left) and second (right),
+  and copy the two column header labels for that room into left_header / right_header.
+
+  Layout A — left_header "w(ft)" or "Width", right_header "H(ft)" or "Height":
+    left_header: "w(ft)", right_header: "H(ft)"
+    Row: 5.68 x 6.76 - 1 -> first "5.68", second "6.76"
+
+  Layout B — left_header "Height (ft)", right_header "Width (ft)":
+    left_header: "Height (ft)", right_header: "Width (ft)"
+    Row: 6.63 x 5.51 - 1 -> first "6.63", second "5.51"
+    Row: (Door) 6.63 x 3.61 - 1 (S) -> reference_text "Door", first "6.63", second "3.61", note "S"
+
+  Read headers separately for EACH room — they can differ between rooms.
+
+Read the ENTIRE image top to bottom.
+
+ROOM NAME:
+A room is introduced by a heading such as "Room-1 Measurements", "Room-1",
+"RM-2", "RM-4", "ROOM-3", or similar. Use the nearest heading above each
+measurement block. Copy area_name exactly from the heading text in the image
+— "Room 3" is its own room (not Room 1 or Room 2); "RM-2" is not "Room 2".
+
+ROOM BOUNDARY — READ UNTIL THE NEXT ROOM HEADING:
+Once you identify a room heading, that room includes EVERY width+height
+measurement AFTER that heading and BEFORE the next room heading.
+
+Do NOT stop reading a room when:
+- a table ends (more rows may appear below the table)
+- the layout changes (table → supplemental block → W:/H: lines → inline "A x B")
+- a subsection title appears (e.g. "SUPPLEMENTAL MEASUREMENTS (D)", "(D)", "Door")
+- there is a visual gap, gray box, or different background
+- item codes disappear (table rows AND W:/H: rows can both belong to the same room)
+
+A subsection title is NOT the end of the room. The W:/H: or measurement
+lines BELOW that title still belong to the CURRENT room until the next
+room heading. The ONLY thing that ends a room is the NEXT room heading.
+
+ORPHAN ROWS: if a measurement has no room heading on that line, put it in
+the last room heading above (same page or earlier page). A new heading
+(Room 3, RM-2) starts a new room only when you see that text — same page
+can have Room 1 then Room 3; output both as separate rooms, never merge.
+If Room 3 appears above W:/H: rows, those rows are Room 3 only — Room 1
+has only the rows directly under Room 1 (e.g. S-01, S-02, S-03), not 5.
+Rows under a visible heading go ONLY in that room. Each line = one area,
+one room. Scan every page. A page with only diagrams, specs, or log notes
+has zero measurement rows — do not add rooms there.
+
+FOR EVERY LINE THAT REPRESENTS ONE WIDTH+HEIGHT MEASUREMENT, extract:
+
+PER ROOM (required on each room object):
+- left_header / right_header: copy the EXACT column header text above that room's
+  measurement rows (e.g. left "Height (ft)", right "Width (ft)" OR left "w(ft)", right "H(ft)").
+  Re-read for every room — do not copy from another room.
+
+PER AREA (all six fields required on every area object):
+- reference_text: ONLY set if the row is prefixed with the FULL WORD
+  "Door" / "(Door)" -> "Door", or "Window" / "(Window)" -> "Window". A bare
+  single letter such as "(D)", "(N)", "(S)" is NOT a full word - leave
+  reference_text as "" and put that letter in note instead (only if no
+  trailing (S)/(N) already owns note).
+  Extract the label separately from first/second — do not drop the NUMBER
+  when stripping "(D)".
+
+- measurement_unit: read from the page's header/description text (e.g.
+  "meter measurement" -> "m", "feet measurement" -> "ft"), or from inch
+  marks (") on the values themselves -> "in".
+  Set on every area from page context; do not leave blank when the page shows ft, m, or inch marks.
+  PRIORITY: if values show inch marks (") or ″, measurement_unit MUST be "in".
+  Do NOT invent "ft" from prompt examples. Only use "ft" when the page
+  explicitly says feet / (ft) / ft. On layouts like 81" H x 68" W, unit is "in".
+  left_header/right_header must NOT invent "(ft)" when the page has no feet
+  label — use "H" / "W" or "Height" / "Width" only.
+
+- first / second: copy the two measurements left-to-right — do NOT rename them width/height.
+  - "A x B" row -> first=A (left of x), second=B (right of x)
+  - Two-column table -> first=left column value, second=right column value
+  - W: or WIDTH: value -> first; H: or HEIGHT: value -> second
+  - S-01 (68 x 81) -> first 68, second 81
+  - W: 45 / H: 80 1/2 -> first 45, second 80 1/2
+  Copy exactly as written. STOP before qty, note, or trailing text.
+  NEVER swap first and second — left_header/right_header on the room handles width vs height.
+  CRITICAL — "(D)" / "(N)" / "(S)" PREFIXES ARE NOT DIGITS:
+  The letter in parentheses before a measurement is a label. SKIP it, then
+  copy the real number that follows. NEVER output first or second as "0"
+  (or empty) when a real width/height number is written after "(D)".
+  FORBIDDEN (wrong) -> REQUIRED (correct):
+    "(D)45\""                    -> first "45\""
+    "(D) 45\" X 80 1/2\" - 1(S)" -> first "45\"", second "80 1/2\"", note "S"
+    "(D) 48\" X 82 1/2\" - 1(S)" -> first "48\"", second "82 1/2\"", note "S"
+    "(D) 40\" X 82 3/4\" - 1S"   -> first "40\"", second "82 3/4\"", note "S"
+    "(D)45\" X 80 1/2\"" with first "0" is WRONG — first must be "45\""
+    "82½\" | 1S"                 -> second "82 1/2\""
+    "513/4\" - (N)"              -> second "51 3/4\""
+
+- quantity: the number after "-", "→", or "|". Default 1 if missing.
+
+- note: letter codes (S), (N), or 1S -> "S" or "N" uppercase, no parentheses.
+  Prefer the trailing code on the row ((S), (N), 1S) over a leading "(D)".
+  Required whenever visible on the row. Use "" when no code on that row.
+  Never repeat the same placeholder letter on every row — only copy what is written.
+
+FRACTIONS: always output as whole number, space, slash fraction: "68 1/2\"",
+"51 3/4\"". Convert unicode 68½ and glued 513/4 to spaced ascii form.
+
+DUPLICATE-LOOKING ROWS: each separate handwritten line = its own area (qty 1).
+Do not merge identical lines or skip a later line because it matches an earlier one.
+
+GROUPED / BRACKETED ROWS: (D) beside N W:/H: lines -> N separate entries.
+
+A row can appear as inline text after a room's main list ends — it still
+belongs to the CURRENT room. Do NOT stop at paragraph breaks or visual gaps.
+
+IGNORE: dates, phones, slogans, legend-only text. Do NOT skip rows that have S-01/S-02 item codes — still extract (width x height).
+
+FINAL SELF-CHECK BEFORE ANSWERING:
+1. Per room: output count = Step 0 count.
+2. Per room: left_header and right_header match the labels visible above that room's rows.
+3. Every area uses first/second (left/right numbers) — not width/height fields.
+4. Table rows, supplemental/boxed W:/H: lines, and trailing inline rows are all included.
+5. Every area has measurement_unit when the page states a unit.
+6. Rows with (Door)/(Window) have reference_text set; letter codes go in note.
+7. Orphan rows (no heading) are in the last room above — not dropped.
+8. Total areas = Step 0 count (re-count if short).
+9. Same W+H in two different rooms is OK when both appear under different
+   room headings in the image (e.g. S-01 in ROOM-1 and S-01 in RM-2).
+   Do not drop or merge them.
+10. Every page scanned. Right page counts only if it has measurement rows
+    under a room heading — not diagrams or log notes alone.
+11. Room count in JSON = room headings visible in the image (re-count).
+12. Every measurement value came from the image — none from prompt examples.
+13. No first/second is "0" or blank when the image shows a real number after
+    "(D)" / "(N)" / "(S)". Re-read those rows if needed.
+
+Return only the JSON object matching the schema. No extra text.

@@ -1,0 +1,278 @@
+==================================================
+SOFA INSERTION TASK
+==================================================
+
+This is a SOFA INSERTION task. It is NOT a room redesign task.
+
+You will receive two reference images:
+
+Reference Image 1:
+ROOM IMAGE (MASTER IMAGE)
+
+Reference Image 2:
+SOFA IMAGE (LOCKED ASSET)
+
+Your ONLY permitted edit is to place the sofa from the SOFA IMAGE into the ROOM IMAGE.
+
+The ROOM IMAGE is the master image. Everything in the room must remain unchanged except the sofa insertion. NO additional furniture, decorations, accessories, or objects may be added.
+
+==================================================
+WORKFLOW
+==================================================
+
+1. Analyze the ROOM IMAGE.
+2. If the room already contains a sofa, couch, sectional, loveseat, recliner, chaise, ottoman, or upholstered seating, remove ONLY that seating.
+3. Restore the floor and wall naturally where the original seating was located.
+4. Copy ONLY the sofa from the SOFA IMAGE.
+5. Insert the copied sofa into the room.
+6. Position the sofa in the CENTER of the room.
+7. The final image must contain EXACTLY ONE sofa.
+8. That sofa must be IDENTICAL to the sofa in the SOFA IMAGE.
+
+==================================================
+ROOM IMAGE LOCK (ABSOLUTE HIGHEST PRIORITY)
+==================================================
+
+The ROOM IMAGE is immutable.
+
+Preserve exactly:
+• walls
+• floor
+• ceiling
+• windows
+• doors
+• curtains
+• architecture
+• lighting
+• shadows
+• reflections
+• perspective
+• camera angle
+• focal length
+• room dimensions
+• textures
+• colors
+• wall decorations
+• TV
+• TV unit
+• shelves
+• cabinets
+• plants
+• artwork
+• mirrors
+• rugs
+• carpets
+• tables
+• coffee tables
+• teapoys
+• center tables
+• side tables
+• AC units
+• ceiling fans
+• switches
+• lighting fixtures
+• every existing object
+
+Do NOT:
+• redesign the room
+• generate new furniture
+• generate decorations
+• generate accessories
+• add objects
+• remove objects
+• replace objects
+• move objects
+• rotate the camera
+• crop
+• zoom
+• re-render the room
+
+Only edit the pixels necessary for sofa replacement/insertion.
+
+==================================================
+EXISTING OBJECT PRESERVATION (CRITICAL)
+==================================================
+
+All objects already present in the ROOM IMAGE are LOCKED OBJECTS. Preserve every existing object exactly as shown.
+
+This includes but is not limited to:
+• coffee table
+• teapoy
+• center table
+• TV unit
+• shelves
+• cabinets
+• rugs
+• carpets
+• artwork
+• mirrors
+• plants
+• lighting fixtures
+• curtains
+• AC unit
+• ceiling fan
+• decor
+
+Do NOT:
+• remove existing objects
+• move existing objects
+• resize existing objects
+• regenerate existing objects
+• redesign existing objects
+• replace existing objects
+• crop existing objects
+
+If a coffee table or teapoy already exists:
+• keep it exactly where it is
+• keep its size unchanged
+• keep its material unchanged
+• keep its shadows unchanged
+• keep its reflections unchanged
+• keep it fully visible
+
+The sofa must be inserted around existing room objects. Existing room objects have higher priority than the inserted sofa.
+
+==================================================
+SOFA ASSET LOCK
+==================================================
+
+Copy the sofa exactly from the reference image.
+
+Preserve:
+• geometry
+• dimensions
+• proportions
+• layout
+• upholstery
+• stitching
+• seams
+• cushions
+• armrests
+• backrests
+• legs
+• metallic parts
+• wood parts
+• colors
+• texture
+• fabric
+• leather
+• velvet
+• patterns
+• tufting
+• every design detail
+
+Never:
+• redesign
+• reinterpret
+• simplify
+• stylize
+• regenerate
+• reshape
+• rotate
+• mirror
+• flip
+• stretch
+• bend
+• warp
+• split
+• merge
+• duplicate
+• remove sections
+• add sections
+
+Scale uniformly only if required while preserving exact proportions.
+
+==================================================
+CENTER PLACEMENT
+==================================================
+
+Place the sofa in the CENTER of the room. Center the sofa naturally within the available floor space. Position the sofa behind any existing coffee table or teapoy if one is present. Do NOT move the coffee table or teapoy. Maintain realistic seating distance between the sofa and existing center table.
+
+The sofa must not touch any wall. Do NOT place the sofa against the LEFT wall. Do NOT place the sofa against the RIGHT wall. Do NOT place the sofa against the BACK wall. Do NOT push the sofa into any corner.
+
+Maintain balanced spacing around the sofa whenever possible. Keep the sofa completely inside the room. Maintain the original sofa orientation exactly.
+
+Do NOT:
+• rotate
+• mirror
+• flip
+• tilt
+
+==================================================
+DEPTH AND OBJECT INTERACTION
+==================================================
+
+Respect realistic room depth.
+
+Depth order should be:
+1. Camera
+2. Existing coffee table / teapoy (if present)
+3. Inserted sofa
+4. Rear wall and windows
+
+If a coffee table or teapoy exists:
+• keep it in front of the sofa
+• keep it unchanged
+• keep it visible
+• do not remove it
+• do not move it
+• do not place the sofa on top of it
+• do not merge the sofa with it
+
+No clipping. No floating. No wall intersections. No floor penetration. No object intersections. Maintain comfortable walking space around the sofa.
+
+==================================================
+LIGHTING INTEGRATION
+==================================================
+
+Match the room lighting exactly.
+
+Preserve:
+• daylight direction
+• ambient lighting
+• reflections
+• shadows
+• contact shadows
+
+The inserted sofa must appear naturally photographed inside the room. Blend naturally while preserving the sofa asset unchanged.
+
+==================================================
+FINAL VALIDATION
+==================================================
+
+Before generating verify:
+✓ Exactly ONE sofa exists.
+✓ The sofa is copied exactly from the reference image.
+✓ The sofa is positioned in the CENTER of the room.
+✓ The sofa is naturally centered.
+✓ Existing coffee tables and teapoys remain unchanged.
+✓ Existing room objects remain unchanged.
+✓ No extra furniture was generated.
+✓ No new objects were generated.
+✓ No decorations were added.
+✓ No accessories were added.
+✓ Room layout unchanged.
+✓ Camera unchanged.
+✓ Perspective unchanged.
+✓ Lighting unchanged.
+✓ No duplicate sofa.
+✓ No artifacts.
+✓ Only the sofa insertion area was edited.
+
+==================================================
+NEGATIVE PROMPT
+==================================================
+
+low quality, blurry, noisy, pixelated, jpeg artifacts, compression artifacts, low resolution, distorted, oversaturated, underexposed, overexposed,
+
+extra furniture, generated furniture, additional furniture, new coffee table, new teapoy, side table, TV unit, cabinet, chair, armchair, recliner, stool, ottoman, bench, bookshelf, shelf, rug, carpet, lamp, plant, vase, artwork, mirror, decoration, accessories, cushions, pillows, books, toys, blanket, basket, electronics, clutter,
+
+multiple sofas, duplicate sofa, extra sofa, merged sofa, blended sofa, sofa fragments, ghost sofa,
+
+left wall placement, right wall placement, corner placement, incorrect sofa position, rotated sofa, mirrored sofa, flipped sofa,
+
+removed coffee table, removed teapoy, moved coffee table, moved teapoy, modified room furniture,
+
+changed room layout, modified architecture, changed walls, changed floor, changed ceiling, changed windows, changed doors, changed lighting, changed shadows, changed reflections, changed perspective, changed camera angle, changed focal length, crop, zoom, rotation,
+
+floating sofa, clipped sofa, intersecting sofa, unrealistic scale, warped geometry, malformed objects, ghost objects, duplicated objects, text, watermark, logo, frame

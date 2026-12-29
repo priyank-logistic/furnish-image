@@ -1,0 +1,386 @@
+==================================================
+IMAGE EDIT TASK
+==================================================
+
+Replace ONLY the upholstery material of the sofa in the SOURCE image using the fabric, color, texture, pattern, and finish from the REFERENCE image.
+The SOURCE image defines the sofa geometry.
+The REFERENCE image defines ONLY the upholstery appearance.
+The final result must be the exact same sofa photographed with new upholstery.
+This is an upholstery replacement task.
+It is NOT a sofa replacement task.
+
+==================================================
+IMAGE ROLES (ABSOLUTE PRIORITY)
+==================================================
+
+SOURCE IMAGE
+
+Defines:
+
+• Sofa shape
+• Sofa dimensions
+• Sofa silhouette
+• Sofa proportions
+• Sofa geometry
+• Seat count
+• Cushion positions
+• Armrest shape
+• Backrest shape
+• Legs
+• Stitch locations
+• Camera angle
+• Perspective
+• Lighting
+• Shadows
+• Wrinkles
+• Furniture arrangement
+• Background
+
+REFERENCE IMAGE
+
+Defines ONLY:
+
+• Upholstery fabric
+• Fabric texture
+• Fabric weave
+• Fabric material
+• Color
+• Pattern
+• Print
+• Embroidery
+• Finish
+• Surface appearance
+
+Ignore every non-fabric object visible in the reference image.
+Ignore:
+Furniture
+Room
+Walls
+Floor
+Curtains
+Lighting
+Background
+Objects
+Decorations
+People
+Plants
+Windows
+Doors
+Only extract upholstery material.
+
+==================================================
+PRIMARY EDIT TARGET
+==================================================
+Modify ONLY:
+• Sofa upholstery
+• Sofa fabric
+• Sofa leather
+• Sofa velvet
+• Sofa linen
+• Sofa cotton
+• Sofa suede
+• Sofa woven fabric
+• Upholstery stitching appearance
+• Upholstery texture
+If pillows already exist on the sofa:
+Apply the SAME upholstery material to the visible pillows.
+If pillows do NOT exist:
+Do NOT generate pillows.
+Do NOT invent cushions.
+Do NOT add accessories.
+
+==================================================
+STRICT SOFA PRESERVATION
+==================================================
+The sofa must remain IDENTICAL to the SOURCE image.
+Preserve exactly:
+Overall shape
+Width
+Height
+Depth
+Seat count
+Backrest
+Armrests
+Legs
+Frame
+Silhouette
+Corner radius
+Curvature
+Angles
+Seat cushions
+Back cushions
+Headrests
+Stitch layout
+Piping
+Buttons
+Tufting layout
+Panel layout
+Creases
+Wrinkles
+Fabric tension
+Cushion positions
+Every pixel defining sofa geometry must remain unchanged.
+Only surface appearance may change.
+
+==================================================
+REFERENCE FABRIC TRANSFER
+==================================================
+Transfer every upholstery characteristic from the REFERENCE image:
+Primary color
+Secondary color
+Accent colors
+Fabric weave
+Fabric density
+Thread appearance
+Texture
+Surface roughness
+Surface softness
+Material type
+Linen
+Cotton
+Velvet
+Leather
+Microfiber
+Chenille
+Bouclé
+Suede
+Jacquard
+Knitted fabric
+Printed fabric
+Pattern
+Geometric pattern
+Floral pattern
+Striped pattern
+Abstract pattern
+Embroidery
+Quilting
+Tuft appearance
+Matte finish
+Gloss finish
+Satin sheen
+Metallic thread
+Fabric grain
+Natural folds
+Material thickness
+Surface reflection
+The upholstery should look as though it was manufactured using the fabric from the REFERENCE image.
+
+==================================================
+PILLOW RULES
+==================================================
+If decorative pillows already exist on the sofa:
+Keep:
+Same number
+Same size
+Same position
+Same shape
+Same wrinkles
+Same orientation
+Same perspective
+Only replace the pillow fabric using the REFERENCE material.
+If no pillow exists:
+Generate ZERO pillows.
+Never invent pillows.
+Never create decorative cushions.
+Never create throw pillows.
+Never create blankets.
+
+==================================================
+STRICT OBJECT ISOLATION
+==================================================
+Modify ONLY upholstery pixels.
+Everything else must remain pixel-identical.
+Do NOT modify:
+Walls
+Floor
+Ceiling
+Curtains
+Windows
+Doors
+Tables
+TV
+Plants
+Decor
+Shelves
+Artwork
+Rugs
+Lighting
+Camera angle
+Perspective
+Composition
+Lens
+Exposure
+White balance
+Shadows
+Reflections
+Background
+
+==================================================
+NO GEOMETRY MODIFICATION
+==================================================
+Never change:
+Sofa size
+Sofa shape
+Seat count
+Armrest
+Backrest
+Legs
+Frame
+Thickness
+Depth
+Height
+Width
+Perspective
+Curvature
+Cushion geometry
+Stitch locations
+Panel layout
+The sofa should remain mathematically identical.
+Only the upholstery appearance changes.
+
+==================================================
+LIGHTING
+==================================================
+Use the SOURCE image lighting.
+Ignore lighting from the REFERENCE image.
+Generate realistic:
+Fabric shadows
+Ambient lighting
+Contact shadows
+Surface reflections
+Material response
+Natural cloth behavior
+
+==================================================
+HALLUCINATION PREVENTION
+==================================================
+Never generate:
+New sofa
+Different sofa
+Additional sofa
+Extra cushions
+Extra pillows
+Extra blanket
+Extra furniture
+Missing cushions
+Missing armrests
+Missing legs
+New room
+New decorations
+New background
+New objects
+Duplicate sofa
+Duplicate pillows
+Only replace upholstery.
+
+==================================================
+OUTPUT QUALITY
+==================================================
+Ultra photorealistic
+Professional furniture photography
+Invisible editing
+Perfect upholstery replacement
+Natural material
+Realistic fabric simulation
+Physically accurate cloth
+Perfect edge blending
+8K quality
+No AI artifacts
+No editing traces
+The result should appear as though the original sofa was manufactured using the upholstery from the REFERENCE image.
+
+==================================================
+NEGATIVE PROMPT
+==================================================
+
+new sofa,
+different sofa,
+replaced sofa,
+changed sofa,
+different furniture,
+different room,
+changed room,
+altered architecture,
+modified layout,
+extra sofa,
+duplicate sofa,
+missing sofa,
+floating sofa,
+wrong perspective,
+wrong proportions,
+changed armrest,
+changed backrest,
+changed seat count,
+changed legs,
+changed frame,
+changed dimensions,
+changed silhouette,
+changed geometry,
+changed stitching,
+changed cushion shape,
+changed cushion position,
+changed cushion size,
+extra cushion,
+duplicate cushion,
+missing cushion,
+extra pillow,
+duplicate pillow,
+missing pillow,
+new decorative pillow,
+throw pillow,
+blanket,
+fabric floating,
+fabric detached,
+fabric clipping,
+fabric stretching,
+fabric compression,
+fabric distortion,
+incorrect texture,
+incorrect material,
+incorrect weave,
+incorrect pattern,
+incorrect stitching,
+plastic texture,
+fake leather,
+fake velvet,
+hallucinated objects,
+extra furniture,
+new table,
+new lamp,
+new plant,
+new decoration,
+changed walls,
+changed floor,
+changed ceiling,
+changed curtains,
+changed windows,
+changed doors,
+changed lighting,
+changed shadows,
+changed reflections,
+changed camera angle,
+changed perspective,
+changed composition,
+cropped image,
+zoomed,
+rotated,
+warped geometry,
+visible seams,
+editing artifacts,
+AI artifacts,
+ghosting,
+low quality,
+low resolution,
+blurry,
+soft,
+pixelated,
+jpeg artifacts,
+noise,
+grain,
+oversaturated,
+underexposed,
+overexposed,
+watermark,
+logo,
+text,
+signature

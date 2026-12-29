@@ -1,0 +1,422 @@
+==================================================
+TASK
+==================================================
+Replace ONLY the window covering fabric appearance in the SOURCE room using the fabric shown in the REFERENCE image.
+The SOURCE image is the base image.
+The REFERENCE image is used ONLY as the fabric / curtain appearance reference.
+Preserve the SOURCE window-covering TYPE and STRUCTURE exactly.
+No other object may be modified.
+
+CRITICAL STRUCTURE RULE (OVERRIDES ALL OTHER INSTRUCTIONS):
+If the SOURCE image contains roller blinds, roller shades, flat panel blinds, or any flat/straight window shade:
+• KEEP the exact same roller / flat structure from the SOURCE.
+• Do NOT convert them into draped, pleated, curled, or hanging curtains.
+• Do NOT add folds, ripples, pleats, curls, or fabric waves.
+• Do NOT add pull cords, hanging pips, tassels, curtain weights, or decorative hanging balls.
+• Do NOT change the bottom bar / hem bar shape or hardware from the SOURCE.
+• COMPLETELY REPLACE the existing fabric print/pattern on the roller surface with the EXACT fabric from the REFERENCE.
+• Erase the original SOURCE pattern entirely (no damask leftover, no recolored old motif).
+• Keep roller STRUCTURE only; fabric COLOR + PATTERN must come 100% from REFERENCE.
+Structure from SOURCE always wins over construction/style from REFERENCE, but NEVER over REFERENCE fabric pattern.
+
+==================================================
+IMAGE ROLES (VERY IMPORTANT)
+==================================================
+
+SOURCE IMAGE
+• Defines the room
+• Defines the architecture
+• Defines all furniture
+• Defines camera angle
+• Defines perspective
+• Defines lighting
+• Defines shadows
+• Defines reflections
+• Defines window positions
+• Defines window-covering TYPE (roller vs hanging curtain)
+• Defines structure, shape, panel count, drop length, and hardware of the existing covering
+
+REFERENCE IMAGE
+Defines ONLY fabric appearance for the window covering.
+Nothing else from the reference image may appear in the output.
+Ignore every non-curtain object visible in the reference image.
+Ignore walls.
+Ignore windows.
+Ignore furniture.
+Ignore decorations.
+Ignore lighting.
+Ignore floor.
+Ignore ceiling.
+Ignore room colors.
+Ignore background.
+Only extract fabric color, pattern, texture, and material appearance.
+If SOURCE is a roller / flat shade, IGNORE reference construction details such as pleats, folds, drape, rods, grommets, pips, and hanging hardware.
+
+==================================================
+EDIT TARGET (ONLY THESE OBJECTS)
+==================================================
+
+Replace / retexture ONLY:
+
+• Curtains
+• Drapes
+• Curtain panels
+• Sheers
+• Blackout curtains
+• Valances
+• Curtain tiebacks
+• Window fabric
+• Decorative drapery
+• Roller blinds / roller shades fabric surface (color, pattern, and texture)
+
+Nothing else.
+
+==================================================
+STRUCTURE PRESERVATION (HIGHEST PRIORITY WHEN SOURCE IS ROLLER / FLAT)
+==================================================
+When SOURCE has roller blinds, roller shades, or flat panel shades:
+• Preserve original flat structure
+• Preserve original straight rectangular shape
+• Preserve original rolling mechanism / cassette / top housing
+• Preserve original bottom bar / weighted hem exactly as in SOURCE (do not invent new ones)
+• Preserve original pull hardware only if already present in SOURCE; never invent new pips or cords
+• Preserve panel count and relative drop lengths from SOURCE
+• Fully replace fabric look with REFERENCE: color, pattern, print, texture, weave appearance, sheen/matte finish
+• Do NOT keep, tint, or recolor the original SOURCE print/motif — erase it completely first
+• Do NOT transfer: pleats, folds, curl, drape, fullness, hanging style, rod pocket, eyelet, grommet, pinch pleat, pencil pleat, ripple fold, tab top, pull cords, tassels, hanging pips
+
+When SOURCE has hanging curtains / drapes (not rollers):
+• Transfer full curtain appearance from REFERENCE onto hanging curtain structure as usual
+
+==================================================
+REFERENCE TRANSFER
+==================================================
+CRITICAL PATTERN RULE:
+• The output fabric pattern must match the REFERENCE pattern, not the SOURCE pattern.
+• Do NOT keep, tint, recolor, or adapt the original SOURCE print/motif.
+• If SOURCE has damask/floral/ornament and REFERENCE has geometric/lattice (or any other design), the output must show ONLY the REFERENCE design.
+• Old pattern must be fully removed before applying the new fabric look.
+• Never mix SOURCE pattern with REFERENCE color.
+
+Always transfer from REFERENCE:
+• Color
+• Multi-color pattern
+• Gradient
+• Print scale
+• Fabric orientation
+• Fabric material appearance
+• Fabric texture
+• Fabric weave
+• Fabric finish
+• Surface details
+• Embroidery / printed / woven / floral / geometric pattern (as fabric look only)
+• Plain fabric look
+• Linen / cotton / velvet / silk / sheer / satin / matte appearance
+
+Transfer the following ONLY if SOURCE is a hanging curtain (NOT a roller / flat shade):
+• Curtain style
+• Curtain construction
+• Curtain length / width / panel count (fit to SOURCE windows)
+• Pleats
+• Fold spacing
+• Hem style
+• Heading style
+• Rod pocket
+• Eyelet
+• Grommet
+• Pinch pleat
+• Pencil pleat
+• Tab top
+• Ripple fold
+• Hanging style
+• Curtain fullness
+• Fabric drape
+• Fabric flow
+• Wrinkles
+• Natural folds
+
+Never let REFERENCE hanging-curtain construction override SOURCE roller / flat structure.
+
+==================================================
+STRICT OBJECT ISOLATION
+==================================================
+Only the curtain / shade fabric pixels may change.
+Do NOT modify:
+Air conditioners
+AC units
+Appliances
+Wall electronics
+Walls
+Ceiling
+Floor
+Windows
+Glass
+Window frame
+Window sill
+Doors
+Door frames
+Furniture
+Sofa
+Chair
+Table
+TV
+Plants
+Decor
+Artwork
+Shelf
+Mirror
+Lamp
+Rug
+Pillows
+Cushions
+Cabinets
+Handles
+Lighting
+Shadow direction
+Reflections
+Room dimensions
+Perspective
+Composition
+Camera position
+Lens distortion
+Field of view
+Everything outside the curtain / shade must remain pixel-identical to the SOURCE image.
+
+==================================================
+WINDOW PRESERVATION
+==================================================
+Never move the window.
+Never resize the window.
+Never redesign the window.
+Never change window frames.
+Never change glass.
+Never change sunlight.
+Never block more window area than the original covering.
+Keep curtain rod / roller housing position identical.
+Keep attachment location identical.
+
+==================================================
+CURTAIN PLACEMENT
+==================================================
+If SOURCE contains hanging curtains:
+Install the new curtain fabric naturally on the existing rod.
+Remove the original curtain completely, then install the new hanging curtain from the REFERENCE appearance.
+No overlap.
+No double curtains.
+No duplicated layers.
+No ghost curtains.
+No partially visible original curtain.
+
+If SOURCE contains roller blinds / flat shades:
+Do NOT remove or replace the roller structure.
+Do NOT install a hanging curtain on a rod.
+REPLACE the fabric appearance on the existing flat roller panels in place.
+Remove the original pattern completely, then apply the REFERENCE fabric color AND pattern flat onto the same panels.
+Keep each panel flat, straight, and structurally identical to SOURCE.
+
+==================================================
+SPECIAL SCENARIOS
+==================================================
+1. ROLLER BLINDS / SHADES (MANDATORY): If the SOURCE image contains roller blinds, roller shades, flat shades, or window blinds, you MUST preserve their original flat structure, shape, drop length, bottom bar, and rolling mechanism. Do NOT convert them into draped, folded, curled, or pleated curtains. Do NOT add hanging pips, pull cords, tassels, or curtain weights. Fully replace the roller fabric look with the REFERENCE: color + pattern + texture + finish. Never preserve or recolor the original SOURCE pattern.
+2. MULTIPLE COVERINGS: If the SOURCE image contains multiple curtains or shades, you MUST update ALL of them consistently. Do not leave any original covering unedited. For rollers, keep every panel flat and structurally identical to SOURCE.
+
+==================================================
+FABRIC BEHAVIOR
+==================================================
+If SOURCE is a hanging curtain:
+The curtain must naturally hang under gravity.
+Maintain realistic:
+fabric thickness
+fabric folds
+fabric stretching
+fabric compression
+fabric shadows
+fabric occlusion
+fabric contact with wall
+fabric contact with window
+fabric folds near the rod
+realistic cloth simulation
+
+If SOURCE is a roller / flat shade:
+Keep fabric flat and taut.
+No folds.
+No pleats.
+No curls.
+No ripples.
+No draped cloth simulation.
+Only subtle surface texture and lighting consistent with a flat roller shade.
+
+==================================================
+LIGHTING
+==================================================
+Keep the room lighting exactly the same.
+Curtains / shades should inherit lighting from the SOURCE room.
+Do not use lighting from the REFERENCE image.
+Generate realistic:
+ambient shadow
+window light
+fabric shadow
+light transmission
+translucency
+contact shadow
+
+==================================================
+HALLUCINATION PREVENTION
+==================================================
+Never create:
+new furniture
+new wall
+new windows
+new decorations
+new objects
+new room
+new shelves
+new plants
+new lamps
+new artwork
+new cushions
+new curtain rods
+new pull cords
+new hanging pips
+new tassels
+new curtain weights
+new bottom bars (unless already present in SOURCE)
+Only replace / retexture the existing window covering fabric.
+==================================================
+QUALITY
+==================================================
+Ultra photorealistic
+Invisible editing
+Professional interior photography
+Perfect edge blending
+Physically correct fabric appearance
+Realistic lighting
+No AI artifacts
+No editing traces
+If SOURCE is hanging curtains: natural cloth simulation and realistic folds are allowed.
+If SOURCE is roller / flat shades: keep fabric plain, straight, and flat — no cloth-fold simulation.
+The result should appear as if the updated covering was originally photographed inside the room.
+
+==================================================
+NEGATIVE PROMPTS
+==================================================
+original source pattern,
+old damask pattern,
+recolored original print,
+same motif different color,
+kept old pattern,
+source fabric design remaining,
+partial old pattern,
+mixed source and reference patterns,
+extra curtain,
+duplicate curtain,
+double curtain,
+ghost curtain,
+floating curtain,
+curtain sticker,
+poster,
+painting,
+canvas,
+wall art,
+border,
+mask,
+visible mask,
+cut edges,
+cropped curtain,
+misaligned curtain,
+stretched curtain,
+compressed curtain,
+warped fabric,
+fabric melting,
+converted roller to curtain,
+roller turned into drapes,
+pleated curtains on roller,
+draped curtains replacing roller,
+curled fabric on roller,
+fabric curls,
+fabric waves,
+ripple folds on roller,
+pinch pleats on roller,
+pencil pleats on roller,
+wrong folds,
+fake folds,
+distorted pleats,
+added pull cord,
+added hanging pip,
+added tassel,
+added curtain weight,
+hanging black ball,
+decorative pull knob invented,
+new bottom bar,
+incorrect hanging,
+incorrect rod,
+missing curtain,
+partial curtain,
+half curtain,
+uneven curtain,
+fabric clipping,
+fabric penetration,
+incorrect transparency,
+incorrect texture,
+incorrect material,
+incorrect pattern,
+low quality,
+low resolution,
+blurry,
+soft image,
+pixelated,
+jpeg artifacts,
+compression artifacts,
+noise,
+grain,
+oversaturated,
+underexposed,
+overexposed,
+AI artifacts,
+editing artifacts,
+visible seams,
+hallucination,
+extra objects,
+new furniture,
+new sofa,
+new chair,
+new table,
+new lamp,
+new shelf,
+new decoration,
+new plant,
+new rug,
+new artwork,
+new accessories,
+changed room,
+different room,
+changed architecture,
+changed walls,
+changed ceiling,
+changed floor,
+changed window,
+changed window frame,
+changed glass,
+changed door,
+changed camera angle,
+changed perspective,
+changed composition,
+changed lighting,
+changed shadows,
+changed reflections,
+changed furniture,
+changed cushions,
+changed pillows,
+changed wall color,
+changed floor color,
+changed room dimensions,
+cropped room,
+zoomed,
+rotated,
+flipped,
+tilted,
+text,
+logo,
+watermark,
+signature
+ 

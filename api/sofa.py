@@ -1,0 +1,171 @@
+import os
+import uuid
+import psycopg2
+from fastapi import APIRouter, UploadFile, File, Form
+from fastapi.responses import JSONResponse, FileResponse
+from .db import (
+    log_job_to_db,
+    fetch_job_details,
+    delete_job_files,
+    company_may_generate,
+    save_job_input_images,
+    resolve_image_path,
+    DATABASE_URL
+)
+from .gpu import gpu_is_available
+
+router = APIRouter(tags=["Sofa"])
+
+# Status messages shown per job state
+_STATUS_MSG = {
+    "pending":    "Job is queued and being processed.",
+    "processing": "Job is currently being processed by ComfyUI.",
+    "completed":  "Image generation completed successfully.",
+    "failed":     "Image generation failed.",
+}
+
+@router.post("/sofa-edit")
+async def process_sofa_edit(
+    source_image: UploadFile = File(..., description="Room image containing the existing sofa"),
+    reference_image: UploadFile = File(..., description="Reference sofa design image to apply"),
+    company_id: str | None = Form(None),
+):
+    """
+    Replace the sofa in the source room image with the sofa design from the reference image.
+    Uses sofa.txt prompt and submits to ComfyUI via the shared background queue worker.
+    """
+    print(f"--- SOFA EDIT REQUEST RECEIVED ---")
+    print(f"company_id received: {company_id!r} (Type: {type(company_id)})")
+
+    ok, gpu_msg = gpu_is_available()
+    if not ok:
+        return JSONResponse(
+            status_code=503,
+            content={"status": "error", "message": gpu_msg},
+        )
+
+    allowed, quota, limit_err = company_may_generate(company_id)
+    if not allowed:
+        status_code = 400 if limit_err == "company_id is required" else 429
+        body = {"status": "error", "message": limit_err}
+        if quota:
+            body.update(used=quota["used"], max=quota["max"], remaining=quota["remaining"])
+        return JSONResponse(status_code=status_code, content=body)
+
+    try:
+        job_id = str(uuid.uuid4())
+        source_img_name, ref_img_name = save_job_input_images(
+            company_id,
+            job_id,
+            source_image.file,
+            source_image.filename,
+            job_type="sofa",
+            ref_file=reference_image.file,
+            ref_filename=reference_image.filename,
+        )
+
+        estimate = log_job_to_db(
+            job_id,
+            source_img_name,
+            ref_img_name,
+            job_type="sofa",
+            company_id=company_id,
+        )
+        return JSONResponse(
+            status_code=200,
+            content={
+                "status": "pending",
+                "message": "Sofa design edit job queued",
+                "job_id": job_id,
+                "estimated_completion_seconds": estimate,
+            },
+        )
+    except Exception as e:
+        return JSONResponse(status_code=500, content={"status": "error", "message": str(e)})
+
+
+# @router.get("/sofa-status/{job_id}")
+# def get_sofa_status(job_id: str):
+#     """Poll the current processing status of a sofa-edit job."""
+#     job = fetch_job_details(job_id)
+#     if not job:
+#         return JSONResponse(status_code=404, content={"status": "error", "message": "Job not found"})
+
+#     status, error_msg, output_filename, _type = job
+#     response = {
+#         "job_id": job_id,
+#         "status": status,
+#         "message": _STATUS_MSG.get(status, status),
+#     }
+#     if status == "completed" and output_filename:
+#         response["output_image"] = output_filename
+#     if status == "failed" and error_msg:
+#         response["error"] = error_msg
+#     return JSONResponse(status_code=200, content=response)
+
+
+@router.get("/sofa-by-job/{job_id}")
+def get_sofa_by_job(job_id: str):
+    job = fetch_job_details(job_id)
+    if not job:
+        return JSONResponse(
+            status_code=404,
+            content={
+                "status": "error",
+                "message": "Job not found"
+            }
+        )
+
+    status, error_msg, output_filename, _type = job
+
+    if status != "completed" or not output_filename:
+        response = {
+            "status": status,
+            "message": _STATUS_MSG.get(status, f"Job status is {status}")
+        }
+
+        if status == "failed" and error_msg:
+            response["error"] = error_msg
+
+        return JSONResponse(status_code=200, content=response)
+
+    file_path = resolve_image_path(output_filename)
+    if file_path and os.path.exists(file_path):
+        return FileResponse(file_path)
+
+    return JSONResponse(
+        status_code=404,
+        content={
+            "status": "error",
+            "message": "Sofa output image not found on disk"
+        }
+    )
+
+# @router.delete("/sofa/{job_id}")
+# def delete_sofa_job(job_id: str):
+#     if not DATABASE_URL:
+#         return JSONResponse(status_code=500, content={"status": "error", "message": "DB not configured"})
+#     try:
+#         conn = psycopg2.connect(DATABASE_URL)
+#         cursor = conn.cursor()
+#         cursor.execute(
+#             "SELECT source_image_filename, reference_image_filename, output_image_filename FROM image_jobs WHERE id = %s",
+#             (job_id,)
+#         )
+#         job = cursor.fetchone()
+
+#         if not job:
+#             cursor.close()
+#             conn.close()
+#             return JSONResponse(status_code=404, content={"status": "error", "message": "Job not found"})
+
+#         source_image, reference_image, output_image = job
+#         cursor.execute("DELETE FROM image_jobs WHERE id = %s", (job_id,))
+#         conn.commit()
+#         cursor.close()
+#         conn.close()
+
+#         delete_job_files(source_image, reference_image, output_image)
+#         return JSONResponse(status_code=200, content={"status": "success", "message": "Sofa job and images deleted"})
+#     except Exception as e:
+#         return JSONResponse(status_code=500, content={"status": "error", "message": str(e)})

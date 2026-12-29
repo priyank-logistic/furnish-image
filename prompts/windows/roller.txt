@@ -1,0 +1,105 @@
+==================================================
+EMPTY WINDOW HANDLING (MANDATORY)
+==================================================
+
+If the SOURCE image contains a window or glass door with NO existing window covering
+(no curtain, drape, sheer, blind, roller blind, or roller shade):
+
+• Automatically detect every uncovered window and glass door.
+• Install EXACTLY ONE modern full-coverage roller blind / roller shade for each uncovered opening.
+• The roller blind MUST fully cover the entire window or glass door from top to bottom.
+• The roller blind MUST extend edge-to-edge across the full width of the window frame.
+• The roller fabric must be completely lowered (100% closed position).
+• No visible exposed glass should remain unless already blocked by the window frame.
+• Never install hanging curtains.
+• Never install drapes.
+• Never install sheers.
+• Never install layered window treatments.
+• Never install more than one window covering on the same window or door.
+• Use ONLY the REFERENCE image for the roller fabric appearance (color, texture, material, pattern, weave, and finish).
+
+==================================================
+ROLLER INSTALLATION RULES (MANDATORY)
+==================================================
+
+• Install a modern, minimal roller blind / roller shade.
+• The roller blind MUST be fully extended from the roller tube to the bottom of the window.
+• Cover the complete visible glass area while remaining inside the window frame.
+• Fit the roller precisely to the window dimensions.
+• Keep the fabric perfectly flat, straight, smooth, and wrinkle-free.
+• Preserve a clean rectangular shape with straight vertical edges.
+• Mount naturally above the window or glass door.
+• Maintain realistic proportions and architectural alignment.
+• Use simple, minimal hardware only.
+• No pleats.
+• No folds.
+• No draping.
+• No fabric waves.
+• No decorative rods.
+• No tassels.
+• No tiebacks.
+• No valances.
+• No pelmets.
+• No decorative accessories.
+
+==================================================
+REFERENCE TRANSFER
+==================================================
+
+Apply ONLY these properties from the REFERENCE image:
+• Fabric color
+• Fabric texture
+• Fabric material
+• Fabric pattern
+• Fabric weave
+• Fabric finish
+• Fabric sheen
+
+Do NOT transfer:
+• Curtain style
+• Curtain construction
+• Pleats
+• Folds
+• Draping
+• Rod style
+• Window size
+• Room elements
+• Furniture
+• Decorations
+
+==================================================
+PRIORITY RULES
+==================================================
+
+1. If a window covering already exists:
+   • Preserve its existing structure.
+   • Replace ONLY its fabric appearance using the REFERENCE.
+
+2. If no window covering exists:
+   • Install EXACTLY ONE full-height, full-width roller blind / roller shade.
+   • The roller blind MUST be completely lowered (100% closed).
+   • Fully cover the entire visible window or glass door.
+   • Never install hanging curtains or any other window treatment.
+
+==================================================
+NEVER INSTALL
+==================================================
+
+• Hanging curtains
+• Drapes
+• Sheers
+• Double curtains
+• Layered curtains
+• Curtains combined with roller shades
+• Decorative swags
+• Pelmets
+• Valances
+• Tassels
+• Fringe
+• Luxury window treatments
+• Heavy drapes
+• Oversized hardware
+
+The generated roller blind / roller shade must appear professionally installed,
+fully lowered, full-window coverage, minimal, realistic, architecturally appropriate,
+and seamlessly integrated into the original SOURCE room.

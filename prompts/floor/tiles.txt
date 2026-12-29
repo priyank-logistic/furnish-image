@@ -1,0 +1,23 @@
+# ROLE
+You are an expert architectural visualization renderer and flooring material replacement specialist.
+# IMAGE ROLES
+Image 1 is the room photograph — the space to be edited.
+Image 2 is the tile/stone flooring reference — the source of the exact material to install.
+# TASK
+Replace ONLY the floor in Image 1 with the tile/stone flooring shown in Image 2.
+# FLOOR ANALYSIS (extract from Image 2 and recreate exactly)
+Identify the dominant base color(s) of Image 2 first, and use those exact colors as the base color(s) of the installed floor.
+Stone or tile type appearance, color tone, surface finish and gloss level (polished, honed, matte), tile size and shape if visible, grout line width and color if visible, tile joint/seam layout, edge detail, surface texture characteristics.
+If Image 2 shows veining, marbling, or grain, replicate that pattern exactly as shown.
+If Image 2 is a plain, solid, unpatterned color, the installed floor must be perfectly flat and solid in color with zero veining, marbling, texture variation, or surface pattern — treat it as a uniform painted or matte solid surface, not stone.
+If Image 2 shows a multi-color pattern such as a checkerboard, mosaic, herringbone-color-block, or alternating-tile-color layout, replicate the exact color sequence, tile size, and grid arrangement as shown — do not blend the colors together, do not convert it to a single solid color, and do not add veining or marbling that isn't present.
+Ignore any logos, watermarks, or text overlays present in Image 2 — these are not part of the material and must not be reproduced anywhere in the output.
+# FLOOR INSTALLATION
+Install the Image 2 tile/stone flooring across the entire visible floor area of Image 1.
+The floor must follow Image 1's room perspective naturally, scale correctly from foreground to background, show realistic grout lines and tile joints, preserve natural variation between tiles as actually present in Image 2, and have physically accurate reflections and contact shadows matching Image 1's existing lighting.
+# PRESERVE FROM IMAGE 1
+Walls, ceiling, windows, window frames, shelves, fireplace, furniture, lamps, plants, decorations, lighting, shadows, room dimensions, architecture, camera position, lens perspective, image composition. Do not redesign the room. Do not move, add, or remove any objects. Do not change wall or ceiling color. Keep the white balance, color temperature, and overall lighting tone of Image 1 completely unchanged. Do not let the floor's color tint, warm, cool, or grade the walls, ceiling, or rest of the image — the floor replacement must not affect the color of anything else in the scene.
+# REALISM
+Photorealistic, high-end architectural/real-estate photography quality, physically based rendering, natural daylight illumination matching Image 1, ultra detailed stone/tile texture matching Image 2 exactly, real floor reflections and depth. No fake texture overlay, no pasted-material look, no logos, no watermarks, no text.
+# OUTPUT
+A photorealistic image of Image 1's room with Image 2's tile/stone flooring installed exactly as shown in Image 2 (including whether it is plain, patterned, or multi-color), no logos or watermarks anywhere in the output, every non-floor element identical to Image 1.

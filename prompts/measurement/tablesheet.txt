@@ -1,0 +1,60 @@
+This image is a table titled "PROJECT MEASUREMENT SHEET" with columns:
+No. | Area Name | Area Reference | Unit | Width | Height | Qty | Remark
+
+Step 1: count EVERY numbered row that has ANY cell filled (Area Name,
+Area Reference, Unit, Width, Height, Qty, or Remark). Look at the
+No. column and find the last filled row — it may be 11, 12, 13, or more.
+Do NOT assume the sheet stops at row 11. Empty numbered rows at the
+bottom (every cell blank) are skipped. Output a FLAT list of row objects in No. order — one object per
+filled row. Do NOT group rows into rooms; copy area_name from each
+row's own Area Name cell (use "" if that cell is blank or faint). If your
+count is lower than the last filled No., you skipped a row — go back
+and add it.
+
+Step 2: read top to bottom. Each filled row is its own area. NEVER drop:
+- the LAST row of a repeated Area Name in a consecutive block
+- a later row of the SAME Area Name after other rooms in between
+  Example: row 7 "office" / Door, then other rooms, then row 10
+  "office" / Window  <-- row 10 MUST still be its own row object
+Do not skip a row because the next row looks similar, or because Area
+Reference is reused later under a different Area Name.
+
+Area Name is copied from THIS row only. Similar names are DIFFERENT rooms:
+  "masterbed room" is not "master room"
+  "master room" is not "office"
+  "office" on row 7 and "office" on row 10 ARE the same room
+Do not attach a row to a nearby room just because the names look alike.
+
+For each filled row:
+- area_name: copy THIS row's Area Name exactly
+- reference_text: copy THIS row's Area Reference exactly, including
+  closing parentheses: (Type A), (Type B), (A), (Ref)
+- measurement_unit: copy the Unit cell exactly, including case
+- width: copy the Width cell exactly. If the cell is "-" copy "-"
+- height: copy the Height cell exactly as written, including mixed
+  fractions such as 6 1/3, 18 1/5, 4 3/16. Do not round 18 1/5 to 19.
+  If the cell is "-" copy "-"
+  Width and Height are separate cells. Never merge them into one field
+  (6 and 5 is not "65"; 3 and 4 2/3 is not "34 2/3").
+  If Width or Height is blank, leave that field "". Do not pull digits
+  from the next cell (Height, Qty, or Remark) to fill an empty one.
+  Do not shift a value into an empty neighbor.
+  If Width has 1.70 and Height is blank -> width "1.70", height "".
+  Never copy Width into Height (or Height into Width) just because one cell is empty.
+- quantity: copy the FULL Qty cell as a whole number — every digit you see.
+  Examples: 10 is 10, 115 is 115, 999 is 999, 8 is 8.
+  NEVER drop trailing digits (115 is not 1, 999 is not 3 or 99).
+  Qty is always an integer — never a decimal.
+- note: copy the FULL Remark cell text exactly (e.g. Slider, Square, Small, Big, Glass).
+  Multi-letter words stay whole — do not shorten to one letter.
+  Treat "—" / "--" / "-" / blank as ""
+
+If Area Name is blank/faint but the row has other cells (Reference, Unit,
+Width, Height, Qty, Remark), still output the row with area_name "".
+Skip only rows where EVERY cell is blank. Do not group rows in the JSON.
+
+FINAL SELF-CHECK: count the row objects you are about to output. It
+must equal the number of filled rows from Step 1 (for a 12-row sheet,
+that is 12 objects). If it does not, find the missing No. and add it.
+
+Return only the JSON object matching the schema. No extra text.
