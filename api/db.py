@@ -1,4 +1,5 @@
 import os
+import re
 import shutil
 from datetime import datetime
 
@@ -21,7 +22,8 @@ STALE_JOB_THRESHOLD_MINUTES = 15
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 JSON_PATH = os.path.join(ROOT_DIR, "workflow", "EditImage-Flux.json")
 PROMPTS_DIR = os.path.join(ROOT_DIR, "prompts")
-# New layout: storage/{company_id}/{job_type}/{timestamp}_{job_id}/{source|reference|generated}.ext
+# Layout: storage/[{tenant_id}/]{company_id}/{job_type}/{timestamp}_{job_id}/{source|reference|generated}.ext
+# The tenant folder is only present when the request sends tenant_id (the old website does not).
 STORAGE_DIR = os.path.join(ROOT_DIR, "storage")
 
 os.makedirs(STORAGE_DIR, exist_ok=True)
@@ -41,9 +43,17 @@ def is_storage_relpath(stored_name: str | None) -> bool:
     return "/" in stored_name or "\\" in stored_name
 
 
-def make_job_storage_dir(company_id: str, job_id: str, job_type: str) -> str:
+def company_storage_prefix(company_id: str, tenant_id: str | None = None) -> str:
+    """Relative company folder: {tenant_id}/{company_id}, or {company_id} without a tenant."""
+    tenant_id = normalize_tenant_id(tenant_id)
+    return os.path.join(tenant_id, company_id) if tenant_id else company_id
+
+
+def make_job_storage_dir(
+    company_id: str, job_id: str, job_type: str, tenant_id: str | None = None
+) -> str:
     """
-    Create storage/{company_id}/{job_type}/{timestamp}_{job_id}/.
+    Create storage/[{tenant_id}/]{company_id}/{job_type}/{timestamp}_{job_id}/.
     Returns relative dir path stored alongside image filenames in the DB.
     """
     company_id = normalize_company_id(company_id)
@@ -51,7 +61,9 @@ def make_job_storage_dir(company_id: str, job_id: str, job_type: str) -> str:
         raise ValueError("company_id is required for storage")
     job_type = (job_type or "unknown").strip().lower()
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    rel_dir = os.path.join(company_id, job_type, f"{timestamp}_{job_id}")
+    rel_dir = os.path.join(
+        company_storage_prefix(company_id, tenant_id), job_type, f"{timestamp}_{job_id}"
+    )
     os.makedirs(os.path.join(STORAGE_DIR, rel_dir), exist_ok=True)
     return rel_dir
 
@@ -95,12 +107,13 @@ def save_job_input_images(
     ref_file=None,
     ref_filename: str | None = None,
     ref_src_path: str | None = None,
+    tenant_id: str | None = None,
 ) -> tuple[str, str | None]:
     """
     Save source (+ reference upload or copy) into the job storage folder.
     Returns (source_relpath, reference_relpath).
     """
-    rel_dir = make_job_storage_dir(company_id, job_id, job_type)
+    rel_dir = make_job_storage_dir(company_id, job_id, job_type, tenant_id)
 
     source_rel = job_image_relpath(rel_dir, "source", file_ext(source_filename))
     with open(storage_abs_path(source_rel), "wb") as f:
@@ -173,6 +186,7 @@ def init_db():
             cursor.execute("ALTER TABLE image_jobs ADD COLUMN IF NOT EXISTS locked_at TIMESTAMP")
             cursor.execute("ALTER TABLE image_jobs ADD COLUMN IF NOT EXISTS duration_seconds INT")
             cursor.execute("ALTER TABLE image_jobs ADD COLUMN IF NOT EXISTS company_id VARCHAR(255)")
+            cursor.execute("ALTER TABLE image_jobs ADD COLUMN IF NOT EXISTS tenant_id VARCHAR(255)")
             cursor.execute(
                 "ALTER TABLE image_jobs ADD COLUMN IF NOT EXISTS estimated_completion_seconds INT"
             )
@@ -220,6 +234,7 @@ def init_db():
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )
             """)
+            cursor.execute("ALTER TABLE measurement_jobs ADD COLUMN IF NOT EXISTS tenant_id VARCHAR(255)")
             cursor.execute(
                 """
                 CREATE INDEX IF NOT EXISTS idx_measurement_jobs_company_project
@@ -238,6 +253,21 @@ def normalize_company_id(company_id: str | None) -> str | None:
         return None
     stripped = company_id.strip()
     return stripped if stripped else None
+
+
+def normalize_tenant_id(tenant_id: str | None) -> str | None:
+    """
+    Trimmed tenant_id, or None when missing/blank (old website).
+    Raises ValueError if it is not safe to use as a folder name.
+    """
+    stripped = (tenant_id or "").strip()
+    if not stripped:
+        return None
+    if not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}", stripped):
+        raise ValueError(
+            "tenant_id may only contain letters, numbers, '.', '_' and '-' (max 100 characters)"
+        )
+    return stripped
 
 
 def set_estimated_completion_seconds(job_id: str, seconds: int) -> None:
@@ -265,9 +295,11 @@ def log_job_to_db(
     status="pending",
     alignment=None,
     company_id=None,
+    tenant_id=None,
 ) -> int | None:
     """Insert job, store ETA seconds from queue depth, and return that estimate."""
     company_id = normalize_company_id(company_id)
+    tenant_id = normalize_tenant_id(tenant_id)
     if not DATABASE_URL:
         return None
     try:
@@ -277,10 +309,10 @@ def log_job_to_db(
             """
             INSERT INTO image_jobs (
                 id, source_image_filename, reference_image_filename,
-                status, job_type, alignment, company_id
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s)
+                status, job_type, alignment, company_id, tenant_id
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
             """,
-            (job_id, source_img, ref_img, status, job_type, alignment, company_id),
+            (job_id, source_img, ref_img, status, job_type, alignment, company_id, tenant_id),
         )
         conn.commit()
         cursor.close()
@@ -480,9 +512,12 @@ def fetch_job_details(job_id):
     return None
 
 
-def fetch_last_completed_job(company_id: str, job_type: str | None = None):
+def fetch_last_completed_job(
+    company_id: str, job_type: str | None = None, tenant_id: str | None = None
+):
     """Latest completed job for a company, optionally filtered by job_type."""
     company_id = normalize_company_id(company_id)
+    tenant_id = normalize_tenant_id(tenant_id)
     if not DATABASE_URL or not company_id:
         return None
     try:
@@ -494,13 +529,14 @@ def fetch_last_completed_job(company_id: str, job_type: str | None = None):
                 SELECT id, output_image_filename, job_type, created_at
                 FROM image_jobs
                 WHERE company_id = %s
+                  AND tenant_id IS NOT DISTINCT FROM %s
                   AND status = 'completed'
                   AND output_image_filename IS NOT NULL
                   AND job_type = %s
                 ORDER BY created_at DESC
                 LIMIT 1
                 """,
-                (company_id, job_type),
+                (company_id, tenant_id, job_type),
             )
         else:
             cursor.execute(
@@ -508,12 +544,13 @@ def fetch_last_completed_job(company_id: str, job_type: str | None = None):
                 SELECT id, output_image_filename, job_type, created_at
                 FROM image_jobs
                 WHERE company_id = %s
+                  AND tenant_id IS NOT DISTINCT FROM %s
                   AND status = 'completed'
                   AND output_image_filename IS NOT NULL
                 ORDER BY created_at DESC
                 LIMIT 1
                 """,
-                (company_id,),
+                (company_id, tenant_id),
             )
         row = cursor.fetchone()
         cursor.close()
@@ -532,9 +569,12 @@ def fetch_last_completed_job(company_id: str, job_type: str | None = None):
     return None
 
 
-def fetch_last_generation(company_id: str, job_type: str | None = None):
+def fetch_last_generation(
+    company_id: str, job_type: str | None = None, tenant_id: str | None = None
+):
     """Latest job for a company (any status), optionally filtered by job_type."""
     company_id = normalize_company_id(company_id)
+    tenant_id = normalize_tenant_id(tenant_id)
     if not DATABASE_URL or not company_id:
         return None
     try:
@@ -555,11 +595,12 @@ def fetch_last_generation(company_id: str, job_type: str | None = None):
                        END AS remaining_seconds
                 FROM image_jobs
                 WHERE company_id = %s
+                  AND tenant_id IS NOT DISTINCT FROM %s
                   AND job_type = %s
                 ORDER BY created_at DESC
                 LIMIT 1
                 """,
-                (company_id, job_type),
+                (company_id, tenant_id, job_type),
             )
         else:
             cursor.execute(
@@ -576,10 +617,11 @@ def fetch_last_generation(company_id: str, job_type: str | None = None):
                        END AS remaining_seconds
                 FROM image_jobs
                 WHERE company_id = %s
+                  AND tenant_id IS NOT DISTINCT FROM %s
                 ORDER BY created_at DESC
                 LIMIT 1
                 """,
-                (company_id,),
+                (company_id, tenant_id),
             )
         row = cursor.fetchone()
         cursor.close()
@@ -610,9 +652,10 @@ def fetch_last_generation(company_id: str, job_type: str | None = None):
         print(f"Failed to fetch last generation: {e}")
     return None
 
-def count_company_generation_jobs(company_id: str) -> int:
+def count_company_generation_jobs(company_id: str, tenant_id: str | None = None) -> int:
     """Jobs that count toward a company's image generation limit."""
     company_id = normalize_company_id(company_id)
+    tenant_id = normalize_tenant_id(tenant_id)
     if not DATABASE_URL or not company_id:
         return 0
     try:
@@ -621,9 +664,11 @@ def count_company_generation_jobs(company_id: str) -> int:
         cursor.execute(
             """
             SELECT COUNT(*) FROM image_jobs
-            WHERE company_id = %s AND status = ANY(%s)
+            WHERE company_id = %s
+              AND tenant_id IS NOT DISTINCT FROM %s
+              AND status = ANY(%s)
             """,
-            (company_id, list(LIMIT_COUNT_STATUSES)),
+            (company_id, tenant_id, list(LIMIT_COUNT_STATUSES)),
         )
         row = cursor.fetchone()
         cursor.close()
@@ -634,8 +679,8 @@ def count_company_generation_jobs(company_id: str) -> int:
         return 0
 
 
-def get_company_generation_quota(company_id: str) -> dict:
-    used = count_company_generation_jobs(company_id)
+def get_company_generation_quota(company_id: str, tenant_id: str | None = None) -> dict:
+    used = count_company_generation_jobs(company_id, tenant_id)
     max_gen = get_max_generations()
     return {
         "used": used,
@@ -644,12 +689,14 @@ def get_company_generation_quota(company_id: str) -> dict:
     }
 
 
-def company_may_generate(company_id: str | None) -> tuple[bool, dict, str | None]:
+def company_may_generate(
+    company_id: str | None, tenant_id: str | None = None
+) -> tuple[bool, dict, str | None]:
     normalized = normalize_company_id(company_id)
     if not normalized:
         return False, {}, "company_id is required"
     # TEMP: skip generation limit — still require company_id for storage/sorting
-    return True, get_company_generation_quota(normalized), None
+    return True, get_company_generation_quota(normalized, tenant_id), None
 
 
 def get_max_generations():
@@ -731,6 +778,7 @@ def save_measurement_job(
     image_path: str,
     result_json: dict,
     status: str = "completed",
+    tenant_id: str | None = None,
 ) -> None:
     """Persist measurement extract result as JSONB."""
     if not DATABASE_URL:
@@ -743,8 +791,8 @@ def save_measurement_job(
         cursor.execute(
             """
             INSERT INTO measurement_jobs (
-                id, company_id, project_id, doc_type, image_path, result_json, status
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s)
+                id, company_id, project_id, doc_type, image_path, result_json, status, tenant_id
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
             """,
             (
                 job_id,
@@ -754,6 +802,7 @@ def save_measurement_job(
                 image_path,
                 Json(result_json),
                 status,
+                normalize_tenant_id(tenant_id),
             ),
         )
         conn.commit()

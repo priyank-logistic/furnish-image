@@ -1,6 +1,6 @@
 import os
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 from fastapi.responses import JSONResponse, FileResponse
 
 from .db import (
@@ -11,12 +11,16 @@ from .db import (
     normalize_company_id,
     resolve_image_path,
 )
+from .tenant import tenant_id_query
 
 router = APIRouter(tags=["Image usage and last generation"])
 
 
 @router.get("/companies/{company_id}/generation-usage")
-def get_generation_usage_for_company(company_id: str):
+def get_generation_usage_for_company(
+    company_id: str,
+    tenant_id: str | None = Depends(tenant_id_query),
+):
     if not DATABASE_URL:
         return JSONResponse(
             status_code=500,
@@ -28,7 +32,7 @@ def get_generation_usage_for_company(company_id: str):
             status_code=400,
             content={"status": "error", "message": "company_id is required"},
         )
-    quota = get_company_generation_quota(normalized)
+    quota = get_company_generation_quota(normalized, tenant_id)
     return JSONResponse(
         status_code=200,
         content={
@@ -46,6 +50,7 @@ def get_last_generation_for_company(
         None,
         description="Optional filter: curtain, sofa, wall, sofa-placement/simple/left, ...",
     ),
+    tenant_id: str | None = Depends(tenant_id_query),
 ):
     if not DATABASE_URL:
         return JSONResponse(
@@ -59,7 +64,11 @@ def get_last_generation_for_company(
             content={"status": "error", "message": "company_id is required"},
         )
 
-    job = fetch_last_generation(normalized, job_type=job_type.strip() if job_type else None)
+    job = fetch_last_generation(
+        normalized,
+        job_type=job_type.strip() if job_type else None,
+        tenant_id=tenant_id,
+    )
     if not job:
         return JSONResponse(
             status_code=404,

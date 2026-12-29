@@ -1,7 +1,7 @@
 import os
 import uuid
 import psycopg2
-from fastapi import APIRouter, UploadFile, File, Form
+from fastapi import APIRouter, Depends, UploadFile, File, Form
 from fastapi.responses import JSONResponse, FileResponse
 from .db import (
     log_job_to_db,
@@ -13,6 +13,7 @@ from .db import (
     DATABASE_URL
 )
 from .gpu import gpu_is_available
+from .tenant import tenant_id_form
 
 router = APIRouter(tags=["Sofa"])
 
@@ -29,6 +30,7 @@ async def process_sofa_edit(
     source_image: UploadFile = File(..., description="Room image containing the existing sofa"),
     reference_image: UploadFile = File(..., description="Reference sofa design image to apply"),
     company_id: str | None = Form(None),
+    tenant_id: str | None = Depends(tenant_id_form),
 ):
     """
     Replace the sofa in the source room image with the sofa design from the reference image.
@@ -44,7 +46,7 @@ async def process_sofa_edit(
             content={"status": "error", "message": gpu_msg},
         )
 
-    allowed, quota, limit_err = company_may_generate(company_id)
+    allowed, quota, limit_err = company_may_generate(company_id, tenant_id)
     if not allowed:
         status_code = 400 if limit_err == "company_id is required" else 429
         body = {"status": "error", "message": limit_err}
@@ -62,6 +64,7 @@ async def process_sofa_edit(
             job_type="sofa",
             ref_file=reference_image.file,
             ref_filename=reference_image.filename,
+            tenant_id=tenant_id,
         )
 
         estimate = log_job_to_db(
@@ -70,6 +73,7 @@ async def process_sofa_edit(
             ref_img_name,
             job_type="sofa",
             company_id=company_id,
+            tenant_id=tenant_id,
         )
         return JSONResponse(
             status_code=200,

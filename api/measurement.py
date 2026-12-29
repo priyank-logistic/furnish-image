@@ -1,6 +1,6 @@
 import uuid
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
@@ -8,6 +8,7 @@ from api.db import save_measurement_job, storage_abs_path
 from api.gpu import gpu_is_available
 from api.measurement_service.extractors import analyze_document
 from api.measurement_service.storage import save_measurement_image
+from api.tenant import tenant_id_form
 
 router = APIRouter(prefix="/measurement", tags=["Measurement"])
 
@@ -38,6 +39,7 @@ async def analyze(
     doc_type: str = Form("NOTEBOOK", description="Type NOTEBOOK or TABLESHEET"),
     project_id: str = Form(..., description="Project ID"),
     company_id: str = Form(..., description="Company ID"),
+    tenant_id: str | None = Depends(tenant_id_form),
 ):
     ok, _gpu_msg = gpu_is_available()
     if not ok:
@@ -84,6 +86,7 @@ async def analyze(
         doc_type,
         contents,
         file.filename,
+        tenant_id=tenant_id,
     )
 
     abs_image = storage_abs_path(image_path)
@@ -103,5 +106,6 @@ async def analyze(
         doc_type,
         image_path,
         payload,
+        tenant_id=tenant_id,
     )
     return AnalyzeResponse(**payload)

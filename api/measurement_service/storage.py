@@ -1,4 +1,4 @@
-"""Save measurement uploads under storage/{company}/measurement/{project}/{tablesheet|notebook}/."""
+"""Save measurement uploads under storage/[{tenant}/]{company}/measurement/{project}/{tablesheet|notebook}/."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import os
 import re
 from datetime import datetime
 
-from api.db import STORAGE_DIR, file_ext, normalize_company_id
+from api.db import STORAGE_DIR, company_storage_prefix, file_ext, normalize_company_id
 
 
 def _safe_segment(value: str) -> str:
@@ -24,10 +24,11 @@ def save_measurement_image(
     doc_type: str,
     file_obj,
     filename: str | None,
+    tenant_id: str | None = None,
 ) -> str:
     """
     Write upload to:
-      storage/{company_id}/measurement/{project_id}/{tablesheet|notebook}/{YYYYMMDD_HHMMSS}.ext
+      storage/[{tenant_id}/]{company_id}/measurement/{project_id}/{tablesheet|notebook}/{YYYYMMDD_HHMMSS}.ext
     Returns relative path from storage/.
     """
     company_id = normalize_company_id(company_id) or _safe_segment(company_id)
@@ -36,7 +37,9 @@ def save_measurement_image(
     ext = file_ext(filename, ".png")
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     name = f"{stamp}{ext}"
-    rel_path = os.path.join(company_id, "measurement", project_id, folder, name)
+    rel_path = os.path.join(
+        company_storage_prefix(company_id, tenant_id), "measurement", project_id, folder, name
+    )
     abs_path = os.path.join(STORAGE_DIR, rel_path)
     os.makedirs(os.path.dirname(abs_path), exist_ok=True)
     with open(abs_path, "wb") as out:

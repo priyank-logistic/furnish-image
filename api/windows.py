@@ -2,7 +2,7 @@ import os
 import shutil
 import tempfile
 import uuid
-from fastapi import APIRouter, UploadFile, File, Form
+from fastapi import APIRouter, Depends, UploadFile, File, Form
 from fastapi.responses import JSONResponse, FileResponse
 from .db import (
     log_job_to_db,
@@ -16,6 +16,7 @@ from .db import (
     ROOT_DIR,
 )
 from .gpu import gpu_is_available
+from .tenant import tenant_id_form
 from .zebra_compose import compose_zebra_bands
 
 router = APIRouter(tags=["Windows"])
@@ -48,6 +49,7 @@ async def process_windows_edit(
     reference_image: UploadFile = File(..., description="Reference fabric / covering design (fabric A for zebra_roller)"),
     curtain_type: str = Form(..., description="Window covering style: american | roller | zebra_roller"),
     company_id: str | None = Form(None),
+    tenant_id: str | None = Depends(tenant_id_form),
     reference_image_1: UploadFile | None = File(
         None,
         description="Second fabric (required when curtain_type=zebra_roller)",
@@ -87,7 +89,7 @@ async def process_windows_edit(
             content={"status": "error", "message": gpu_msg},
         )
 
-    allowed, quota, limit_err = company_may_generate(company_id)
+    allowed, quota, limit_err = company_may_generate(company_id, tenant_id)
     if not allowed:
         status_code = 400 if limit_err == "company_id is required" else 429
         body = {"status": "error", "message": limit_err}
@@ -130,6 +132,7 @@ async def process_windows_edit(
                     source_image.filename,
                     job_type=job_type,
                     ref_src_path=composed_path,
+                    tenant_id=tenant_id,
                 )
             finally:
                 if os.path.exists(composed_path):
@@ -148,6 +151,7 @@ async def process_windows_edit(
                 job_type=job_type,
                 ref_file=reference_image.file,
                 ref_filename=reference_image.filename,
+                tenant_id=tenant_id,
             )
 
         estimate = log_job_to_db(
@@ -156,6 +160,7 @@ async def process_windows_edit(
             ref_img_name,
             job_type=job_type,
             company_id=company_id,
+            tenant_id=tenant_id,
         )
         return JSONResponse(
             status_code=200,

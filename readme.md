@@ -111,9 +111,9 @@ uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `POST` | `/measurement/analyze` | Extract measurements from an image (`doc_type`: `NOTEBOOK` or `TABLESHEET`; requires `project_id`, `company_id`, and `file`) |
+| `POST` | `/measurement/analyze` | Extract measurements from an image (`doc_type`: `NOTEBOOK` or `TABLESHEET`; requires `project_id`, `company_id`, and `file`; optional `tenant_id`) |
 
-**Form fields:** `file` (image), `doc_type` (`NOTEBOOK` \| `TABLESHEET`, default `NOTEBOOK`), `project_id`, `company_id`
+**Form fields:** `file` (image), `doc_type` (`NOTEBOOK` \| `TABLESHEET`, default `NOTEBOOK`), `project_id`, `company_id`, `tenant_id` (optional)
 
 **Response shape:**
 
@@ -146,6 +146,19 @@ uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 | `GET` | `/companies/{company_id}/generation-usage` | Get generation usage stats for a company |
 | `GET` | `/companies/{company_id}/last-generation` | Get the last generation job for a company |
 | `GET` | `/jobs/{job_id}/output` | Get the output image for any job by ID |
+
+---
+
+## Tenant ID (optional)
+
+All upload endpoints accept an optional `tenant_id` form field. The two `/companies/{company_id}/...` endpoints accept it as a query parameter (`?tenant_id=...`).
+
+| Request | Storage folder |
+|---|---|
+| `tenant_id` + `company_id` | `storage/{tenant_id}/{company_id}/{job_type}/...` |
+| `company_id` only (old website) | `storage/{company_id}/{job_type}/...` |
+
+Usage and last-generation results are scoped the same way: without `tenant_id`, only jobs created without a tenant are returned.
 
 ---
 

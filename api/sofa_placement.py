@@ -1,6 +1,6 @@
 import os
 import uuid
-from fastapi import APIRouter, UploadFile, File, Form
+from fastapi import APIRouter, Depends, UploadFile, File, Form
 from fastapi.responses import JSONResponse, FileResponse
 from .db import (
     log_job_to_db,
@@ -10,6 +10,7 @@ from .db import (
     resolve_image_path,
 )
 from .gpu import gpu_is_available
+from .tenant import tenant_id_form
 
 router = APIRouter(tags=["Sofa Placement"])
 
@@ -37,6 +38,7 @@ async def process_sofa_placement(
     shape: str = Form(..., description="Sofa shape: simple | lshape | cshape"),
     direction: str = Form(..., description="Placement: left | center | right (cshape: center only)"),
     company_id: str | None = Form(None),
+    tenant_id: str | None = Depends(tenant_id_form),
 ):
     """
     Place a sofa asset into a room. Prompt and storage folder depend on shape + direction:
@@ -81,7 +83,7 @@ async def process_sofa_placement(
             content={"status": "error", "message": gpu_msg},
         )
 
-    allowed, quota, limit_err = company_may_generate(company_id)
+    allowed, quota, limit_err = company_may_generate(company_id, tenant_id)
     if not allowed:
         status_code = 400 if limit_err == "company_id is required" else 429
         body = {"status": "error", "message": limit_err}
@@ -101,6 +103,7 @@ async def process_sofa_placement(
             job_type=job_type,
             ref_file=reference_image.file,
             ref_filename=reference_image.filename,
+            tenant_id=tenant_id,
         )
 
         estimate = log_job_to_db(
@@ -110,6 +113,7 @@ async def process_sofa_placement(
             job_type=job_type,
             alignment=direction,
             company_id=company_id,
+            tenant_id=tenant_id,
         )
         return JSONResponse(
             status_code=200,

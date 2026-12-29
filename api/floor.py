@@ -1,6 +1,6 @@
 import os
 import uuid
-from fastapi import APIRouter, UploadFile, File, Form
+from fastapi import APIRouter, Depends, UploadFile, File, Form
 from fastapi.responses import JSONResponse, FileResponse
 from .db import (
     log_job_to_db,
@@ -10,6 +10,7 @@ from .db import (
     resolve_image_path,
 )
 from .gpu import gpu_is_available
+from .tenant import tenant_id_form
 
 router = APIRouter(tags=["Floor"])
 
@@ -29,6 +30,7 @@ async def process_floor_edit(
     reference_image: UploadFile = File(..., description="Reference flooring material / design"),
     floor_type: str = Form(..., description="Flooring style: tiles | wooden"),
     company_id: str | None = Form(None),
+    tenant_id: str | None = Depends(tenant_id_form),
 ):
     """
     Replace the floor in the source room using the reference flooring look.
@@ -53,7 +55,7 @@ async def process_floor_edit(
             content={"status": "error", "message": gpu_msg},
         )
 
-    allowed, quota, limit_err = company_may_generate(company_id)
+    allowed, quota, limit_err = company_may_generate(company_id, tenant_id)
     if not allowed:
         status_code = 400 if limit_err == "company_id is required" else 429
         body = {"status": "error", "message": limit_err}
@@ -73,6 +75,7 @@ async def process_floor_edit(
             job_type=job_type,
             ref_file=reference_image.file,
             ref_filename=reference_image.filename,
+            tenant_id=tenant_id,
         )
 
         estimate = log_job_to_db(
@@ -81,6 +84,7 @@ async def process_floor_edit(
             ref_img_name,
             job_type=job_type,
             company_id=company_id,
+            tenant_id=tenant_id,
         )
         return JSONResponse(
             status_code=200,
